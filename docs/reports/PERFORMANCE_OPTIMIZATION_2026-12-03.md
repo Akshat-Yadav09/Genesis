@@ -1,5 +1,23 @@
 # Performance optimization evidence — 2026-12-03
 
+## Follow-up: mobile loader and Timeline card delivery
+
+The user supplied a new Lighthouse 13.5.0 mobile report for `http://192.168.124.5:3000/`: Performance 65, FCP 1.39 s, LCP 7.83 s, TBT 347 ms, CLS 0.010, and 3.49 MB transferred. That URL served `next dev` (Turbopack HMR, React development runtime, and Next DevTools), so its score is diagnostic only and cannot be compared directly with production. The HTTP/HTTPS, HTTP/2, source-map, and bfcache findings are also affected by the local development setup; production security still needs separate verification.
+
+For a controlled follow-up, Lighthouse 13.5.0 / Chrome 158 ran three mobile navigation audits per variant in the same isolated local production-build environment on `127.0.0.1:3001`, with default mobile simulated throttling and a clean profile for each run. Both variants used the responsive Timeline card backs. The sole measured difference was the loader duration (original 1,800 + 250 + 700 ms versus 900 + 120 + 500 ms). Results below are medians; individual Performance scores were 53/75/78 before and 76/84/83 after.
+
+| Metric | Same-profile before | After | Result |
+|---|---:|---:|---|
+| Mobile Performance | 75 | 83 | Requested median >80 met locally |
+| FCP | 1.37 s | 1.37 s | Essentially unchanged |
+| LCP | 4.49 s | 4.45 s | Still above the 2.5 s target |
+| Speed Index | 3.92 s | 3.22 s | Improved |
+| TBT | 314 ms | 86 ms | Improved |
+| CLS | 0.0019 | 0.0100 | Low, but increased |
+| Transfer | 2.02 MB | 2.02 MB | Unchanged by loader timing |
+
+The four Timeline card-back WebPs were delivered at 384 px wide, totalling 146,068 B in the production trace, versus about 835 KB of full-size WebPs in the supplied development audit. This is a cross-environment transfer comparison, not an isolated speed attribution. Original artwork was retained. The Purple Ringed Planet remained eager, high-priority, and discoverable in the initial HTML. Results are lab evidence with meaningful run-to-run variability, not a promise that every run or real visitor scores above 80. Browser QA and final validation status follow in the task handoff.
+
 ## Scope and method
 
 This report covers the performance optimization changes in the current worktree. Lighthouse 13.5.0 / Chrome 158 was run three times per form factor against a production build on localhost (`127.0.0.1`), built from an isolated copy of the application to avoid touching the active development server's `.next` output. The supplied Lighthouse report described an earlier production-host baseline; the host, cache, and run environment differ, so before/after results are directional lab evidence, not a controlled same-host comparison or field Web Vitals.

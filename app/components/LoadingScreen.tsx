@@ -11,27 +11,33 @@ interface LoadingScreenProps {
 
 export default function LoadingScreen({
   onComplete,
-  minDisplayTimeMs = 1800,
+  minDisplayTimeMs = 900,
 }: LoadingScreenProps) {
   const [progress, setProgress] = useState(1);
   const [isExiting, setIsExiting] = useState(false);
   const [isDone, setIsDone] = useState(false);
   const hasTriggeredExit = useRef(false);
 
-  const finishLoading = useCallback(() => {
+  const finishLoading = useCallback((immediate = false) => {
     if (hasTriggeredExit.current) return;
     hasTriggeredExit.current = true;
     setProgress(100);
 
-    // Short pause at 100% for gold coin pulse feedback, then trigger smooth transition
+    if (immediate) {
+      setIsDone(true);
+      onComplete?.();
+      return;
+    }
+
+    // Briefly show the completed coin, then reveal the already-rendered hero.
     setTimeout(() => {
       setIsExiting(true);
-      // Wait for exit transition duration (700ms) before unmounting completely
+      // Keep this in sync with the 500ms exit transition below.
       setTimeout(() => {
         setIsDone(true);
         onComplete?.();
-      }, 700);
-    }, 250);
+      }, 500);
+    }, 120);
   }, [onComplete]);
 
   // Smooth simulated progress animation
@@ -42,8 +48,8 @@ export default function LoadingScreen({
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     if (prefersReducedMotion) {
-      finishLoading();
-      return;
+      const timeoutId = window.setTimeout(() => finishLoading(true), 0);
+      return () => window.clearTimeout(timeoutId);
     }
 
     const startTime = performance.now();
@@ -97,7 +103,7 @@ export default function LoadingScreen({
       role="dialog"
       aria-label="Loading Genesis 6"
       aria-modal="true"
-      className={`fixed inset-0 z-[99999] bg-[#030015] flex flex-col items-center justify-center p-4 sm:p-6 overflow-hidden select-none transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+      className={`fixed inset-0 z-[99999] bg-[#030015] flex flex-col items-center justify-center p-4 sm:p-6 overflow-hidden select-none transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
         isExiting
           ? "opacity-0 scale-[1.04] filter blur-[2px]"
           : "opacity-100 scale-100"

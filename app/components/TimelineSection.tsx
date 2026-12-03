@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, type RefObject } from "react";
+import Image from "next/image";
 import { sounds } from "../lib/sound";
 import { createTimelineParticles } from "../lib/timelineParticles";
 
@@ -11,7 +12,6 @@ const stages = [
     sub: "Unstop & IndieConnect",
     asset: "/landing-pages/optimized/stage-registration.3bd162aafaea.svg",
     backAsset: "/landing-pages/timeline/stages/stage-registration-back.webp",
-    backFallback: "/landing-pages/timeline/stages/stage-registration-back.png",
     side: "left",
     details: ["Platforms: Unstop & IndieConnect", "Opening date: To be announced", "Closing date: To be announced"],
   },
@@ -21,7 +21,6 @@ const stages = [
     sub: "Online Tournament",
     asset: "/landing-pages/optimized/stage-round1.1d2b10a1fe19.svg",
     backAsset: "/landing-pages/timeline/stages/stage-round1-back.webp",
-    backFallback: "/landing-pages/timeline/stages/stage-round1-back.png",
     side: "right",
     details: ["Format: Online", "Start date: To be announced", "End date: To be announced"],
   },
@@ -31,7 +30,6 @@ const stages = [
     sub: "Offline Showdown",
     asset: "/landing-pages/optimized/stage-round2.379a90ddf99c.svg",
     backAsset: "/landing-pages/timeline/stages/stage-round2-back.webp",
-    backFallback: "/landing-pages/timeline/stages/stage-round2-back.png",
     side: "left",
     details: ["Format: Offline", "Dates: To be announced", "Venue: To be announced"],
   },
@@ -41,7 +39,6 @@ const stages = [
     sub: "Grand Champions",
     asset: "/landing-pages/optimized/stage-result.645c6526be1e.svg",
     backAsset: "/landing-pages/timeline/stages/stage-result-back.webp",
-    backFallback: "/landing-pages/timeline/stages/stage-result-back.png",
     side: "right",
     details: ["Announcement date: To be announced", "Additional details: To be announced"],
   },
@@ -251,16 +248,15 @@ export default function TimelineSection({ scrollContainerRef }: TimelineSectionP
                     />
                   </div>
                   <div className="genesis-timeline-card-back">
-                    <picture>
-                      <source srcSet={stage.backAsset} type="image/webp" />
-                      <img
-                        loading="lazy"
-                        decoding="async"
-                        src={stage.backFallback}
-                        alt={`Stage ${stage.step}: ${stage.title} Details`}
-                        draggable={false}
-                      />
-                    </picture>
+                    <Image
+                      loading="lazy"
+                      src={stage.backAsset}
+                      alt={`Stage ${stage.step}: ${stage.title} Details`}
+                      width={1100}
+                      height={1664}
+                      sizes="(max-width: 767px) 42vw, (max-width: 1364px) 22vw, 300px"
+                      draggable={false}
+                    />
                     <div className="sr-only">
                       <span className="genesis-timeline-card-step">STAGE {stage.step}</span>
                       <h3>{stage.title}</h3>

@@ -144,6 +144,16 @@ Record material choices with status and evidence. Do not retroactively describe 
 - **Consequences:** Static transfer falls substantially while original source files and core visual/motion behavior remain. The measured mobile LCP/performance target remains unmet and requires follow-up; local Lighthouse data is not a production-field guarantee. CI supplies repeatable lab evidence but does not itself establish release readiness.
 - **Verification / rollback:** Production build and Lighthouse CI configuration were exercised in an isolated copy; see `docs/reports/PERFORMANCE_OPTIMIZATION_2026-12-03.md`. Restore source references/config/workflow and remove the derived optimized folder together to roll back.
 
+## ADR-014: Size Timeline card backs to their rendered viewport and shorten the simulated loader
+
+- **Status:** Accepted.
+- **Date:** 2026-12-03.
+- **Context:** A mobile Lighthouse run on the development server reported 7.8 s LCP and four 1100 px Timeline card-back images displayed at roughly 130–170 px. A same-profile local production build remained at a 75 median Performance score. The loader's simulated progress and exit held the hero behind a dialog for at least 2.75 s.
+- **Decision:** Serve the existing Timeline back artwork through responsive `next/image` sizing while preserving the source assets and card layout. Keep the loader artwork and progress behavior but reduce its normal sequence to approximately 1.52 s (900 ms progress, 120 ms completion pause, 500 ms exit). Complete it immediately for reduced-motion users.
+- **Alternatives considered:** Changing the small, already high-priority LCP planet asset; removing the loader entirely; altering the shared scroll or animation system.
+- **Consequences:** Four mobile card-back requests total about 146 KB instead of about 835 KB in the supplied development audit. The loader remains visible but less obstructive. A local three-run production Lighthouse median improved from 75 to 83; the first run remained below 80, so this is not a field-performance guarantee.
+- **Verification / rollback:** See `docs/reports/PERFORMANCE_OPTIMIZATION_2026-12-03.md` for the same-profile Lighthouse runs and limitations. Revert the two component edits together to restore the former delivery and timing.
+
 ## New decision template
 ```
 ## ADR-XXX: Title
