@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import * as THREE from "three";
-import type { CurveMemoriesGalleryProps } from "./memoriesData";
+import type { CurveMemoriesGalleryProps } from "../data/memoriesData";
 
 interface MemoriesGalleryDebug {
   getMaxPlaneScale: () => number;

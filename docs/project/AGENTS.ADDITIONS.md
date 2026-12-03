@@ -6,7 +6,7 @@ Before changes, read `ARCHITECTURE.md`, `ANIMATION_SYSTEM.md`, and any relevant 
 
 ### Scope and safety
 - This is a Next.js App Router / React / TypeScript / Tailwind 4 event website, with GSAP already used for scroll sequences. Verify current package versions in `package.json`; do not rely on outdated onboarding docs.
-- Keep sections in `app/components/` and their order/orchestration in `app/page.tsx`. Do not treat root `components/` image exports as React components.
+- Keep sections in `app/components/` and their order/orchestration in `app/page.tsx`. Do not treat `design/source-artwork/components/` image exports as React components.
 - Never modify event dates, prize amounts, sponsors, contact information, or registration destinations without an approved factual source.
 - Keep animation code scoped to its owning component; choose CSS for simple effects, existing GSAP for long scroll sequences, and Motion for React only when it adds value and is explicitly approved as a dependency.
 - Preserve `prefers-reduced-motion`, keyboard navigation, and focus visibility.

@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect, useCallback, useRef } from "react";
 import Image from "next/image";
-import "./loading-screen.css";
+import "../styles/loading-screen.css";
 
 interface LoadingScreenProps {
   onComplete?: () => void;
@@ -80,17 +80,8 @@ export default function LoadingScreen({
 
     animationFrameId = requestAnimationFrame(tick);
 
-    // Keyboard shortcut to skip (Escape)
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape" || e.key === "Enter" || e.key === " ") {
-        finishLoading();
-      }
-    };
-    window.addEventListener("keydown", handleKeyDown);
-
     return () => {
       cancelAnimationFrame(animationFrameId);
-      window.removeEventListener("keydown", handleKeyDown);
     };
   }, [minDisplayTimeMs, finishLoading]);
 
@@ -106,10 +97,9 @@ export default function LoadingScreen({
       role="dialog"
       aria-label="Loading Genesis 6"
       aria-modal="true"
-      onClick={finishLoading}
-      className={`fixed inset-0 z-[99999] bg-[#030015] flex flex-col items-center justify-center p-4 sm:p-6 overflow-hidden select-none cursor-pointer transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+      className={`fixed inset-0 z-[99999] bg-[#030015] flex flex-col items-center justify-center p-4 sm:p-6 overflow-hidden select-none transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
         isExiting
-          ? "opacity-0 scale-[1.04] filter blur-[2px] pointer-events-none"
+          ? "opacity-0 scale-[1.04] filter blur-[2px]"
           : "opacity-100 scale-100"
       }`}
     >
@@ -188,13 +178,6 @@ export default function LoadingScreen({
           <span>{statusText}</span>
           <span className="inline-block w-2 h-2 rounded-full bg-amber-400 animate-pulse" />
         </div>
-      </div>
-
-      {/* ── 4. Bottom Skip Prompt ── */}
-      <div className="absolute bottom-6 left-1/2 -translate-x-1/2 z-10 pointer-events-none">
-        <span className="font-sans text-[11px] sm:text-xs text-neutral-400/75 drop-shadow-[0_1px_3px_rgba(0,0,0,0.9)]">
-          Tap anywhere or press ESC to skip
-        </span>
       </div>
     </div>
   );

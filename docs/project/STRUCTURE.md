@@ -3,8 +3,11 @@
 ## Application entry points
 
 - `app/page.tsx` owns the landing-page controller and Home section.
-- `app/components/` contains the live About, Timeline, Prize Pool, Sponsors, FAQ, sound, and cache-cleanup components.
-- `app/data/faqData.ts` contains the four FAQ categories and 13 question records.
+- `app/components/` contains the live section and shared UI components.
+- `app/hooks/` contains reusable React/GSAP section hooks.
+- `app/lib/` contains browser utilities such as sound and timeline particles.
+- `app/data/` contains FAQ and Memories content data.
+- `app/styles/` contains section-specific stylesheets; `app/globals.css` remains the global entry.
 - `app/brochure/route.ts` serves the brochure at `/brochure`.
 - `app/globals.css` contains the shared section styling and responsive rules.
 
@@ -21,7 +24,7 @@ Active browser assets live under `public/landing-pages/<section>/<category>/`:
 
 The brochure is authoritative at `public/documents/GENESIS_6_BROCHURE_.pdf`.
 
-Reference assets remain in `reference-assets/` and staging exports remain in `components/`; neither is imported by the browser runtime.
+Reference assets live in `design/reference-assets/`; original/staging artwork lives in `design/source-artwork/`. These files are not imported by the browser runtime.
 
 ## Adding assets
 

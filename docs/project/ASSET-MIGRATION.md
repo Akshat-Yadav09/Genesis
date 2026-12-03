@@ -1,6 +1,6 @@
 # GENESIS asset migration
 
-The cleanup branch `refactor/genesis-asset-organization` migrated 94 active production assets into the `public/landing-pages/` hierarchy and moved the brochure into `public/documents/`. The complete path, size, SHA-256, action, and status inventory is in [`reports/asset-migration-manifest.csv`](../reports/asset-migration-manifest.csv).
+The cleanup branch `refactor/genesis-asset-organization` migrated 94 active production assets into the `public/landing-pages/` hierarchy and moved the brochure into `public/documents/`. The complete path, size, SHA-256, action, and status inventory is in [`asset-migration-manifest.csv`](../reports/asset-migration-manifest.csv).
 
 Runtime references were updated in Home, About, Timeline, Prize Pool, Sponsors, FAQ data, and the brochure route. Filenames were normalized only where the destination category required a clear path; file bytes were preserved.
 

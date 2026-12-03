@@ -103,7 +103,7 @@ For React component effects, scope with `gsap.context()` (or an approved `useGSA
 - Controls: bottom-left vertical Path 1-5 buttons and bottom-center Scroll/Auto toggle with accessible focus rings and touch-safe targets.
 - Reduced-motion fallback: immediately unmounts WebGL and presents the accessible static photo grid. Full React cleanup on unmount disposes all geometries, materials, textures, listeners, and WebGL context.
 
-## Section entrances (`useSectionEntrances.ts`)
+## Section entrances (`app/hooks/useSectionEntrances.ts`)
 - Scoped reveal-on-scroll entrance animations for below-the-fold sections (`#about`, `#timeline`, `#prizepool`, `#memories`, `#sponsors`, `#faq`, `#contact`) inside `<main id="main-scroll-container">`.
 - Triggered on scroll (`start: "top 88%"`, `once: true`) using GSAP ScrollTrigger attached to the container scroller.
 - Fades (`autoAlpha: 0`) and rises (`y` offset tuned per section between 40-72px, with subtle scale grow on `prizepool` and `sponsors`).
@@ -111,7 +111,7 @@ For React component effects, scope with `gsap.context()` (or an approved `useGSA
 - Preserves accessibility with `gsap.matchMedia("(prefers-reduced-motion: no-preference)")`; reduced-motion visitors receive the natural, un-hidden layout without animation delays or risk of stuck hidden elements.
 - Image load listener (`window.addEventListener("load", () => ScrollTrigger.refresh())`) ensures triggers update positions when media settles.
 
-## Section transitions (`useSectionTransitions.ts` and `section-transitions.css`)
+## Section transitions (`app/hooks/useSectionTransitions.ts` and `app/styles/section-transitions.css`)
 - Continuous scroll-scrubbed transitions between below-the-fold sections (`#about` through `#contact`).
 - Sticky stack foundation: dynamically sets `position: sticky` and `top: min(0, viewport - height)` so 100vh sections pin at top and tall sections scroll completely before latching.
 - Single animation controller ownership: `useSectionTransitions` solely coordinates section elevation and depth, preventing transform contention.

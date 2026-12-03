@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import "./countdown-section.css";
+import "../styles/countdown-section.css";
 
 // Midnight in Pune at the START of 5 March 2027. The explicit +05:30
 // offset makes the countdown independent of a visitor's time zone.

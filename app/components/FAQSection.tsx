@@ -4,8 +4,8 @@ import Image from "next/image";
 import { useCallback, useState } from "react";
 import { FAQ_DATA, type FAQCategory } from "../data/faqData";
 import FAQAccordionItem from "./FAQAccordionItem";
-import { sounds } from "./sound";
-import "./faq-section.css";
+import { sounds } from "../lib/sound";
+import "../styles/faq-section.css";
 
 const CATEGORIES: FAQCategory[] = ["general", "technical", "prizes", "logistics"];
 

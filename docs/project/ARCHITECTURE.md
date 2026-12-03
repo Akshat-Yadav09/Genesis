@@ -25,21 +25,21 @@ A single-page public Genesis event website with interactive hero and sections, p
 | `app/components/AboutSection.tsx` | Event introduction | Preserve accessible document structure. |
 | `app/components/TimelineSection.tsx` | Milestones, stages and reveals | Prefer existing GSAP orchestration; no duplicate scroll controllers. |
 | `app/components/PrizePoolSection.tsx` | Prize/placement displays | Never alter prize figures without approved information. |
-| `app/components/MemoriesSection.tsx`, `CurveMemoriesGallery.tsx`, `memoriesData.ts`, `memories.css` | Accessible Memories shell plus faithful React/Next.js port of `gaspoorf/curve-gallery` | Scoped Three.js canvas, 500 planes along 5 original Catmull-Rom paths, GSAP Observer on `<main>`, and accessible static grid fallback. |
+| `app/components/MemoriesSection.tsx`, `CurveMemoriesGallery.tsx`, `app/data/memoriesData.ts`, `app/styles/memories.css` | Accessible Memories shell plus faithful React/Next.js port of `gaspoorf/curve-gallery` | Scoped Three.js canvas, 500 planes along 5 original Catmull-Rom paths, GSAP Observer on `<main>`, and accessible static grid fallback. |
 | `app/components/SponsorsSection.tsx` | Sponsor logos/cards | Provide names, alt text, and explicit link destination review. |
 | `app/components/FAQSection.tsx`, `FAQAccordionItem.tsx`, `app/data/faqData.ts` | FAQ UI and typed source content | Preserve button semantics and aria-expanded/aria-controls. |
-| `app/components/ContactSection.tsx`, `contact-section.css` | Venue, embedded map, contact/social links | Verify external links, map loading behavior, privacy and accessibility. |
-| `app/components/sound.ts` | Generated interaction audio | User gesture required; provide mute/volume affordances if used broadly. |
+| `app/components/ContactSection.tsx`, `app/styles/contact-section.css` | Venue, embedded map, contact/social links | Verify external links, map loading behavior, privacy and accessibility. |
+| `app/lib/sound.ts` | Generated interaction audio | User gesture required; provide mute/volume affordances if used broadly. |
 | `app/components/ClientCleanup.tsx` | Service-worker and cache cleanup | Review before change: can have performance/offline implications. |
-| `app/components/useSectionEntrances.ts` | Reveal-on-scroll entrance hook for below-the-fold sections | GSAP ScrollTrigger scroller-bound reveal animation with clearProps and prefers-reduced-motion safety. |
-| `app/components/useSectionTransitions.ts`, `section-transitions.css` | Sticky-stack card transition hook and visual elevation styles | GSAP ScrollTrigger seam scrubbing, dynamic sticky geometry calculation, isolation stacking, and card-lip shadows. |
+| `app/hooks/useSectionEntrances.ts` | Reveal-on-scroll entrance hook for below-the-fold sections | GSAP ScrollTrigger scroller-bound reveal animation with clearProps and prefers-reduced-motion safety. |
+| `app/hooks/useSectionTransitions.ts`, `app/styles/section-transitions.css` | Sticky-stack card transition hook and visual elevation styles | GSAP ScrollTrigger seam scrubbing, dynamic sticky geometry calculation, isolation stacking, and card-lip shadows. |
 
 ## Asset ownership
 - `public/landing-pages/`: primary section visuals (report says 118 files).
 - `public/documents/GENESIS_6_BROCHURE_.pdf`: brochure payload.
 - Other `public/about*/`, `public/assets/`, `public/memories/`, `public/prize-pool/`, `public/sponsors/`, and `public/timeline/`: variants and public artwork.
-- `photos/`: original high-resolution Genesis event photography from the organizer.
-- Root `components/` and `reference-assets/`: design exports, not the application's React component directory.
+- `design/source-artwork/photos/`: original high-resolution Genesis event photography from the organizer.
+- `design/source-artwork/components/` and `design/reference-assets/`: design exports, not the application's React component directory.
 - Never delete apparently unused artwork without finding references and checking whether it is an approved design source.
 
 ## Request and rendering flow

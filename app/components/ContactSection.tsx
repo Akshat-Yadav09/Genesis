@@ -1,5 +1,5 @@
 import Image from "next/image";
-import "./contact-section.css";
+import "../styles/contact-section.css";
 
 const ASSETS = "/landing-pages/contact";
 const AIT_MAP_EMBED =

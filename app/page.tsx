@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect, useRef } from "react";
 import Image from "next/image";
-import { sounds } from "./components/sound";
+import { sounds } from "./lib/sound";
 import CountdownSection from "./components/CountdownSection";
 import AboutSection from "./components/AboutSection";
 import TimelineSection from "./components/TimelineSection";
@@ -154,6 +154,8 @@ export default function Home() {
     };
 
     const handleKeyDown = (e: KeyboardEvent) => {
+      if (isSiteLoading) return;
+
       if (e.key === "ArrowDown" || e.key === "PageDown") {
         if (lastSectionRef.current === "hero") {
           document.getElementById("about")?.scrollIntoView({ behavior: "smooth" });
@@ -201,7 +203,7 @@ export default function Home() {
       window.removeEventListener("resize", handleResize);
       if (frame) window.cancelAnimationFrame(frame);
     };
-  }, []);
+  }, [isSiteLoading]);
 
   // Butter-smooth 3D Logo Tilt via direct DOM style (0 React re-renders!)
   const handleLogoMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
@@ -278,6 +280,7 @@ export default function Home() {
         <LoadingScreen onComplete={() => setIsSiteLoading(false)} />
       )}
 
+      <div className="contents" inert={isSiteLoading}>
       {/* ── SECTION 1: HERO VIEWPORT (FULL SCREEN 100VH) ───── */}
       <section 
         id="hero"
@@ -1070,6 +1073,7 @@ export default function Home() {
           aria-label="Frequently Asked Questions"
         />
       </aside>}
+      </div>
     </main>
   );
 }

@@ -4,7 +4,7 @@ import React, { useState, useEffect, useRef, useCallback } from "react";
 import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import "./memories.css";
+import "../styles/memories.css";
 
 // Register ScrollTrigger plugin
 if (typeof window !== "undefined") {

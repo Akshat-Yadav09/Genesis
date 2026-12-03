@@ -2,7 +2,7 @@
 
 import React, { useEffect, useRef } from "react";
 import Image from "next/image";
-import { sounds } from "./sound";
+import { sounds } from "../lib/sound";
 
 interface SponsorCardData {
   id: string;

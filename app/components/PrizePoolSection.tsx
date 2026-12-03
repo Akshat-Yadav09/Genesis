@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useRef, useEffect, useState, useCallback } from "react";
-import { sounds } from "./sound";
+import { sounds } from "../lib/sound";
 
 export default function PrizePoolSection() {
   const sectionRef = useRef<HTMLDivElement>(null);

@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useRef, type RefObject } from "react";
-import { sounds } from "./sound";
-import { createTimelineParticles } from "./timelineParticles";
+import { sounds } from "../lib/sound";
+import { createTimelineParticles } from "../lib/timelineParticles";
 
 const stages = [
   {

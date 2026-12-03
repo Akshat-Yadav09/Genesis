@@ -1,7 +1,7 @@
 import { memo } from "react";
 import type { FAQItem } from "../data/faqData";
-import { sounds } from "./sound";
-import "./faq-accordion.css";
+import { sounds } from "../lib/sound";
+import "../styles/faq-accordion.css";
 
 interface FAQAccordionItemProps {
   item: FAQItem;

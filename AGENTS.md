@@ -21,7 +21,7 @@ For production-readiness work, use `genesis-testing-qa` for repeatable verificat
 
 Subagents inherit the parent session's sandbox. Run exploration, browser QA, and review in a parent launched with `codex -s read-only -a never`. Run implementation and integration in a separate parent launched with `codex -s workspace-write -a never`. Carry forward the task, owned paths, diff base, and QA findings between sessions. Start runtime tools and generate build artifacts from the writable session.
 
-Project documentation lives in `docs/project/`; reference and design exports live in `reference-assets/`. Read the relevant project guides there before implementation.
+Project documentation lives in `docs/project/`; reference and design exports live in `design/reference-assets/`. Read the relevant project guides there before implementation.
 
 Preserve Genesis branding, assets, and approved event facts. Keep changes scoped, avoid unnecessary dependencies, and keep secrets out of files and reports. Push, merge, and deploy only with explicit approval.
 
