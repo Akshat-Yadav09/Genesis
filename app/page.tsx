@@ -647,7 +647,7 @@ export default function Home() {
               aria-label="Sponsors"
             >
               <Image
-                src="/landing-pages/home/ui/nav-sponsors.webp"
+                src="/landing-pages/home/ui/nav-sponsors.png"
                 alt="SPONSORS"
                 width={195}
                 height={44}
