@@ -61,11 +61,19 @@ function computeMorphGeometry(vw: number, vh: number) {
   }
 
   // 2. Initial Oval Ring State around the central banner
-  const bannerW = Math.max(220, Math.min(vw * 0.28, 400));
+  const bannerW = Math.max(160, Math.min(vw * 0.28, 400));
   const bannerH = bannerW * 0.26;
-  const rx0 = Math.max(bannerW * 0.72, Math.min(vw * 0.38, 520));
-  const ry0 = Math.max(bannerH * 1.55, Math.min(vh * 0.30, 320));
   const ringScale0 = Math.max(0.42, Math.min(0.68, (Math.min(vw, vh) * 0.12) / tileW));
+  const ringScale1 = ringScale0 * 1.15;
+  const desiredRx = Math.max(bannerW * 0.72, Math.min(vw * 0.38, 520));
+  const desiredRy = Math.max(bannerH * 1.55, Math.min(vh * 0.30, 320));
+  // Preserve the desktop orbit; keep the expanded ring inside narrow viewports.
+  const rx0 = vw < 768
+    ? Math.min(desiredRx, Math.max(0, (vw / 2 - gap - (tileW * ringScale1) / 2) / 1.30))
+    : desiredRx;
+  const ry0 = vw < 768
+    ? Math.min(desiredRy, Math.max(0, (vh / 2 - gap - (tileH * ringScale1) / 2) / 1.25))
+    : desiredRy;
 
   const ringInitial = [];
   for (let i = 0; i < 16; i++) {
@@ -81,7 +89,6 @@ function computeMorphGeometry(vw: number, vh: number) {
   const rx1 = rx0 * 1.30;
   const ry1 = ry0 * 1.25;
   const deltaTheta = 0.40 * Math.PI; // ~72 degrees orbital drift
-  const ringScale1 = ringScale0 * 1.15;
 
   const ringExpanded = [];
   for (let i = 0; i < 16; i++) {
@@ -112,11 +119,15 @@ export default function MemoriesSection({ scrollContainerRef }: MemoriesSectionP
 
   const [activeMemory, setActiveMemory] = useState<MemoryItem | null>(null);
   const [tileDimensions, setTileDimensions] = useState<{ w: number; h: number }>({ w: 260, h: 180 });
-  const [isReducedMotion] = useState(
-    () =>
-      typeof window !== "undefined" &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches,
-  );
+  const [isReducedMotion, setIsReducedMotion] = useState(false);
+
+  useEffect(() => {
+    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const updatePreference = () => setIsReducedMotion(preference.matches);
+    updatePreference();
+    preference.addEventListener("change", updatePreference);
+    return () => preference.removeEventListener("change", updatePreference);
+  }, []);
 
   // Lightbox handlers with scroll locking on scrollContainerRef
   const openLightbox = useCallback((item: MemoryItem) => {
@@ -164,10 +175,13 @@ export default function MemoriesSection({ scrollContainerRef }: MemoriesSectionP
 
     if (isReducedMotion) return;
 
-    const ctx = gsap.context(() => {
-      const buildAnimation = () => {
-        if (!stageRef.current) return;
-        const rect = stageRef.current.getBoundingClientRect();
+    let animationContext: gsap.Context | null = null;
+    const buildAnimation = () => {
+      const stage = stageRef.current;
+      if (!stage) return;
+      animationContext?.revert();
+      animationContext = gsap.context(() => {
+        const rect = stage.getBoundingClientRect();
         const vw = rect.width || window.innerWidth;
         const vh = rect.height || window.innerHeight;
 
@@ -265,7 +279,6 @@ export default function MemoriesSection({ scrollContainerRef }: MemoriesSectionP
 
         // Create ScrollTrigger bound to the containerRef scroller
         ScrollTrigger.create({
-          id: "memories-morph-trigger",
           trigger: sectionRef.current,
           scroller: scroller,
           start: "top top",
@@ -274,34 +287,30 @@ export default function MemoriesSection({ scrollContainerRef }: MemoriesSectionP
           scrub: 1.1,
           invalidateOnRefresh: true,
         });
-      };
+      }, sectionRef);
+    };
 
-      buildAnimation();
+    buildAnimation();
 
-      // Recalculate geometry on resize and refresh ScrollTrigger
-      let resizeTimer: NodeJS.Timeout;
-      const handleResize = () => {
-        clearTimeout(resizeTimer);
-        resizeTimer = setTimeout(() => {
-          const existingTrigger = ScrollTrigger.getById("memories-morph-trigger");
-          if (existingTrigger) {
-            existingTrigger.kill();
-          }
-          buildAnimation();
-          ScrollTrigger.refresh();
-        }, 150);
-      };
+    // Recalculate geometry when the stage or viewport changes.
+    let resizeTimer: ReturnType<typeof setTimeout>;
+    const handleResize = () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => {
+        buildAnimation();
+        ScrollTrigger.refresh();
+      }, 150);
+    };
 
-      window.addEventListener("resize", handleResize);
-
-      return () => {
-        window.removeEventListener("resize", handleResize);
-        clearTimeout(resizeTimer);
-      };
-    }, sectionRef);
+    window.addEventListener("resize", handleResize);
+    const resizeObserver = new ResizeObserver(handleResize);
+    if (stageRef.current) resizeObserver.observe(stageRef.current);
 
     return () => {
-      ctx.revert();
+      window.removeEventListener("resize", handleResize);
+      resizeObserver.disconnect();
+      clearTimeout(resizeTimer);
+      animationContext?.revert();
     };
   }, [scrollContainerRef, isReducedMotion]);
 

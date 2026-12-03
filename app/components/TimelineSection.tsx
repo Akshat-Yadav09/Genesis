@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef, type RefObject } from "react";
-import CloudDivider from "./CloudDivider";
 import { sounds } from "./sound";
 import { createTimelineParticles } from "./timelineParticles";
 
@@ -201,8 +200,6 @@ export default function TimelineSection({ scrollContainerRef }: TimelineSectionP
         <img loading="lazy" decoding="async" src="/landing-pages/shared/backgrounds/cosmic-background.webp" alt="" aria-hidden="true" className="h-full w-full object-cover opacity-75" />
         <div className="absolute inset-0 bg-[#030015]/35" />
       </div>
-
-      <CloudDivider align="inset" shiftY="clamp(-65px, -4.5vw, -30px)" />
 
       <header className="relative z-10 flex justify-center px-4">
         <h2 id="timeline-heading" className="sr-only">Timeline</h2>

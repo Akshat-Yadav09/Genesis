@@ -453,17 +453,18 @@ export default function Home() {
             width: "145px",
             height: "140px",
             transform: "translate3d(calc(var(--mx) * -14px), calc(var(--my) * -14px), 0)",
-            animation: "planet-float 7s ease-in-out infinite",
           }}
         >
-          <div className="w-full h-full gpu-accel" style={{ animation: "planet-spin 28s linear infinite" }}>
-            <Image
-              src="/landing-pages/home/planets/glossy-blue-planet-icon-1.webp"
-              alt="Blue Planet"
-              width={145}
-              height={140}
-              className="w-full h-full object-contain drop-shadow-[0_0_20px_rgba(56,189,248,0.35)]"
-            />
+          <div className="w-full h-full gpu-accel" style={{ animation: "planet-float 7s ease-in-out infinite" }}>
+            <div className="w-full h-full gpu-accel" style={{ animation: "planet-spin 28s linear infinite" }}>
+              <Image
+                src="/landing-pages/home/planets/glossy-blue-planet-icon-1.webp"
+                alt="Blue Planet"
+                width={145}
+                height={140}
+                className="w-full h-full object-contain drop-shadow-[0_0_20px_rgba(56,189,248,0.35)]"
+              />
+            </div>
           </div>
         </div>
 
@@ -498,19 +499,20 @@ export default function Home() {
             width: "330px",
             height: "170px",
             transform: "translate3d(calc(var(--mx) * -18px), calc(var(--my) * -18px), 0)",
-            animation: "planet-float 8.5s 1s ease-in-out infinite",
           }}
         >
-          <div className="w-full h-full gpu-accel" style={{ animation: "planet-ring-natural 9s ease-in-out infinite" }}>
-            <Image
-              src="/landing-pages/home/planets/neon-purple-ringed-planet-1.webp"
-              alt="Purple Ringed Planet"
-              width={330}
-              height={170}
-              loading="eager"
-              fetchPriority="high"
-              className="w-full h-full object-contain drop-shadow-[0_0_28px_rgba(168,85,247,0.4)]"
-            />
+          <div className="w-full h-full gpu-accel" style={{ animation: "planet-float 8.5s 1s ease-in-out infinite" }}>
+            <div className="w-full h-full gpu-accel" style={{ animation: "planet-ring-natural 9s ease-in-out infinite" }}>
+              <Image
+                src="/landing-pages/home/planets/neon-purple-ringed-planet-1.webp"
+                alt="Purple Ringed Planet"
+                width={330}
+                height={170}
+                loading="eager"
+                fetchPriority="high"
+                className="w-full h-full object-contain drop-shadow-[0_0_28px_rgba(168,85,247,0.4)]"
+              />
+            </div>
           </div>
         </div>
 
@@ -679,43 +681,40 @@ export default function Home() {
         </header>
 
         {/* ── CENTER HERO: BRAWL STARS / GENESIS LOGO (SMOOTH 3D TILT & GLINT) ── */}
-        <div 
-          className="hero-logo absolute top-[10%] left-1/2 -translate-x-1/2 z-20 flex flex-col items-center pointer-events-none gpu-accel"
-          style={{
-            animation: !isLogoHovered ? "float-hero 4s ease-in-out infinite" : undefined,
-          }}
-        >
-          <div 
-            ref={logoRef}
-            onMouseMove={handleLogoMouseMove}
-            onMouseEnter={handleLogoMouseEnter}
-            onMouseLeave={handleLogoMouseLeave}
-            className="relative pointer-events-auto select-none gpu-accel cursor-default"
-            style={{
-              perspective: "800px",
-              transformStyle: "preserve-3d",
-              filter: "drop-shadow(0 8px 18px rgba(0,0,0,0.75))",
-            }}
-            title="Genesis Emblem"
-          >
-            {/* The Main Genesis Title & Winged Brawl Star Skull Asset */}
-            <Image
-              src="/landing-pages/home/ui/group-1000012441.webp"
-              alt="GENESIS Tournament Brawl Stars Logo"
-              width={460}
-              height={290}
-              className="w-[340px] md:w-[440px] lg:w-[490px] h-auto object-contain"
-              preload
-            />
-
-            {/* Subtle Center Star Glint */}
-            <div 
-              className="absolute top-[28%] left-[49%] w-3 h-3 bg-white rounded-full pointer-events-none"
+        <div className="hero-logo absolute top-[10%] left-1/2 -translate-x-1/2 z-20 flex flex-col items-center pointer-events-none gpu-accel">
+          <div style={{ animation: !isLogoHovered ? "float-hero 4s ease-in-out infinite" : undefined }}>
+            <div
+              ref={logoRef}
+              onMouseMove={handleLogoMouseMove}
+              onMouseEnter={handleLogoMouseEnter}
+              onMouseLeave={handleLogoMouseLeave}
+              className="relative pointer-events-auto select-none gpu-accel cursor-default"
               style={{
-                boxShadow: "0 0 8px 3px #fbbf24, 0 0 16px 6px #f59e0b",
-                animation: "glint 2.5s infinite ease-in-out",
+                perspective: "800px",
+                transformStyle: "preserve-3d",
+                filter: "drop-shadow(0 8px 18px rgba(0,0,0,0.75))",
               }}
-            />
+              title="Genesis Emblem"
+            >
+              {/* The Main Genesis Title & Winged Brawl Star Skull Asset */}
+              <Image
+                src="/landing-pages/home/ui/group-1000012441.webp"
+                alt="GENESIS Tournament Brawl Stars Logo"
+                width={460}
+                height={290}
+                className="w-[340px] md:w-[440px] lg:w-[490px] h-auto object-contain"
+                preload
+              />
+
+              {/* Subtle Center Star Glint */}
+              <div
+                className="absolute top-[28%] left-[49%] w-3 h-3 bg-white rounded-full pointer-events-none"
+                style={{
+                  boxShadow: "0 0 8px 3px #fbbf24, 0 0 16px 6px #f59e0b",
+                  animation: "glint 2.5s infinite ease-in-out",
+                }}
+              />
+            </div>
           </div>
         </div>
 

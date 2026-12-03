@@ -1,6 +1,5 @@
 /* Compact Hero/About boundary timer. All rules remain countdown-scoped. */
 .genesis-power {
-  --genesis-power-panel-width: min(76vw, 500px);
   position: relative;
   z-index: 45;
   isolation: isolate;
@@ -9,6 +8,12 @@
   overflow: visible;
   color: #fff;
   pointer-events: none;
+}
+
+.genesis-power,
+.genesis-power + .about-section .about-content-wrapper {
+  --genesis-power-panel-width: min(76vw, 500px);
+  --genesis-power-boundary-clearance: clamp(224px, 16vw, 246px);
 }
 
 .genesis-power__content {
@@ -90,9 +95,11 @@
   white-space: nowrap !important;
 }
 
-/* Reserve room inside About while its original background remains visible. */
-.genesis-power + .genesis-junction > .genesis-about-flow > .about-section {
-  padding-top: clamp(224px, 16vw, 246px);
+/* Keep the art on the Hero/About seam; reserve its lower half inside About content. */
+.genesis-power + .about-section .about-content-wrapper {
+  padding-top: calc(
+    var(--genesis-power-boundary-clearance) + var(--about-content-top, 0px)
+  );
 }
 
 @keyframes genesis-power-segment-breathe {
@@ -107,12 +114,12 @@
 }
 
 @media (max-width: 767px) {
-  .genesis-power {
+  .genesis-power,
+  .genesis-power + .about-section .about-content-wrapper {
     --genesis-power-panel-width: min(94vw, 390px);
-  }
-
-  .genesis-power + .genesis-junction > .genesis-about-flow > .about-section {
-    padding-top: clamp(158px, 45vw, 195px);
+    --genesis-power-boundary-clearance: calc(
+      var(--genesis-power-panel-width) * 167 / 378 + 12px
+    );
   }
 
   .genesis-power__artwork {

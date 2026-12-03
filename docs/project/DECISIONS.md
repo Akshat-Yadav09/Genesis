@@ -117,6 +117,24 @@ Record material choices with status and evidence. Do not retroactively describe 
 - **Consequences:** Production gaps are visible and attributable without prompt duplication or false passes. The main agent remains integration/release owner, browser QA supplies testing evidence, and the production reviewer remains the final aggregator. Tooling and CI automation remain follow-up implementation work.
 - **Verification / rollback:** Validate all skill frontmatter, inspect cross-references, parse TOML, and review the diff. Roll back the four skill directories and aligned documentation/agent prompt changes together if routing becomes ambiguous.
 
+## ADR-011: Remove decorative cloud section dividers
+- **Status:** Accepted.
+- **Date:** 2026-12-03.
+- **Context:** The animated layered cloud dividers introduced by ADR-009 added decorative motion at four section seams, extra Sponsors/FAQ spacing, and clipped horizontal overflow without contributing to section behavior.
+- **Decision:** Remove the `CloudDivider` component, its CSS animations, and all four mounts. Restore only the cloud-specific Sponsors/FAQ spacing. Preserve embedded background artwork, GameCloud sponsor branding, and all independent Timeline, Memories, GSAP, ScrollTrigger, and section-stacking behavior.
+- **Alternatives considered:** Hide clouds per breakpoint; retain static clouds; remove shared transition controllers.
+- **Consequences:** Section boundaries use their existing backgrounds without decorative cloud overlays or cloud-only runtime animation. ADR-009 remains authoritative for Memories and Sponsors behavior, but its cloud-divider decision is superseded by this ADR.
+- **Verification / rollback:** Verify all requested viewports and bidirectional scrolling, then run lint, type generation, TypeScript, production build, and `git diff --check`. Restore the deleted component, stylesheet, mounts, and spacing together to roll back.
+
+## ADR-012: Anchor responsive artwork to its composition and reserve countdown flow
+- **Status:** Accepted.
+- **Date:** 2026-12-03.
+- **Context:** Hero float keyframes replaced centering/parallax transforms, short mobile viewports crowded the hero artwork, and the zero-height countdown overlapped About because its spacing selector referenced a removed wrapper. The Memories stage minimum height exceeded short landscape viewports.
+- **Decision:** Keep layout transforms on positioned outer wrappers and float/spin transforms on nested children. Keep the existing mobile character/stage shared height reference, bring character edges within the viewport, and allow the short hero to grow vertically. Keep the Countdown at zero flow height across breakpoints and reserve its responsive lower half plus spacing inside About's foreground content wrapper, leaving the About background at the Hero boundary. Let Memories fit short viewports and rebuild its scoped GSAP geometry on resize.
+- **Alternatives considered:** Fixed per-device offsets, shrinking About copy, hiding artwork, or replacing the section animation system.
+- **Consequences:** Desktop composition and mobile navigation remain intact while phone and tablet layout can grow with content. Artwork, event information, and Timeline flag content remain unchanged.
+- **Verification / rollback:** Compare matching screenshots and attachment geometry across the requested viewport matrix, continuous resizing, landscape, and reduced motion; run lint, type generation, typecheck, build, and diff checks. Revert this ADR with its related responsive component/CSS edits if rolled back.
+
 ## New decision template
 ```
 ## ADR-XXX: Title

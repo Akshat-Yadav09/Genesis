@@ -153,12 +153,10 @@ export default function SponsorsSection() {
     <section
       ref={sectionRef}
       id="sponsors"
-      className="genesis-sponsors relative w-full max-w-full min-h-screen flex flex-col items-center justify-between overflow-x-hidden overflow-y-visible select-none bg-[#030015]"
+      className="genesis-sponsors relative w-full max-w-full min-h-screen flex flex-col items-center justify-between overflow-x-hidden overflow-y-visible select-none bg-[#030015] py-4 sm:py-6 md:py-8"
       style={{
         background: "radial-gradient(ellipse at 50% 30%, #150a3c 0%, #0c0424 45%, #030014 100%)",
         minHeight: "100vh",
-        paddingTop: "clamp(48px, 6vw, 84px)",
-        paddingBottom: "clamp(140px, 16vw, 220px)",
         paddingLeft: "clamp(16px, 4vw, 32px)",
         paddingRight: "clamp(16px, 4vw, 32px)",
         boxSizing: "border-box",
