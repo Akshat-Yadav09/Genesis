@@ -234,10 +234,22 @@ export default function Home() {
     }
   };
 
-  const handleMobileMenuNavigate = (sectionId: "prizepool" | "sponsors") => {
+  const navigateToSection = (sectionId: "prizepool" | "sponsors") => {
+    const scroller = containerRef.current;
+    const destination = document.getElementById(sectionId);
+    if (!scroller || !destination || !scroller.contains(destination)) return;
+
     sounds.playClick();
+    destination.scrollIntoView({
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+      block: "start",
+      inline: "nearest",
+    });
+  };
+
+  const handleMobileMenuNavigate = (sectionId: "prizepool" | "sponsors") => {
+    navigateToSection(sectionId);
     setIsMobileMenuOpen(false);
-    document.getElementById(sectionId)?.scrollIntoView({ behavior: "smooth" });
   };
 
   const handleRegisterClick = () => {
@@ -611,9 +623,11 @@ export default function Home() {
               />
             </a>
 
-            {/* 2. PRIZE Button (Visually restored per original Figma reference, nonfunctional) */}
-            <div
-              className="relative transition-transform duration-200 hover:scale-105 select-none cursor-default block"
+            {/* 2. PRIZE Button */}
+            <button
+              type="button"
+              onClick={() => navigateToSection("prizepool")}
+              className="relative appearance-none border-0 bg-transparent p-0 text-inherit transition-transform duration-200 hover:scale-105 select-none cursor-pointer block"
               aria-label="Prize Pool"
             >
               <Image
@@ -623,11 +637,13 @@ export default function Home() {
                 height={46}
                 className="h-8 sm:h-9 md:h-11 w-auto object-contain drop-shadow-[0_4px_8px_rgba(234,179,8,0.35)]"
               />
-            </div>
+            </button>
 
-            {/* 3. SPONSORS Button (Visually restored per original Figma reference, nonfunctional) */}
-            <div
-              className="relative transition-transform duration-200 hover:scale-105 select-none cursor-default block"
+            {/* 3. SPONSORS Button */}
+            <button
+              type="button"
+              onClick={() => navigateToSection("sponsors")}
+              className="relative appearance-none border-0 bg-transparent p-0 text-inherit transition-transform duration-200 hover:scale-105 select-none cursor-pointer block"
               aria-label="Sponsors"
             >
               <Image
@@ -637,7 +653,7 @@ export default function Home() {
                 height={44}
                 className="h-8 sm:h-9 md:h-11 w-auto object-contain drop-shadow-[0_4px_8px_rgba(34,197,94,0.35)]"
               />
-            </div>
+            </button>
           </nav>
           )}
 

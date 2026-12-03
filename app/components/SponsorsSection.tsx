@@ -6,53 +6,63 @@ import { sounds } from "../lib/sound";
 
 interface SponsorCardData {
   id: string;
-  name: string;
-  svgPath: string;
-  tier: string;
+  alt: string;
+  imagePath: string;
 }
 
 const SPONSOR_CARDS: SponsorCardData[] = [
   {
     id: "title-sponsor",
-    name: "Title Sponsor",
-    svgPath: "/landing-pages/sponsors/cards/card-title-sponsor.svg",
-    tier: "TITLE SPONSOR",
+    alt: "Event partner card featuring the GDAI logo",
+    imagePath: "/landing-pages/sponsors/cards/Event.png",
   },
   {
     id: "event-partner",
-    name: "Event Partner",
-    svgPath: "/landing-pages/sponsors/cards/card-event-partner.svg",
-    tier: "EVENT PARTNER",
+    alt: "Event partner card featuring the GameDoora logo",
+    imagePath: "/landing-pages/sponsors/cards/Event%20(1).png",
   },
   {
     id: "platform-sponsor",
-    name: "Platform Sponsor",
-    svgPath: "/landing-pages/sponsors/cards/card-platform-sponsor.svg",
-    tier: "PLATFORM SPONSOR",
+    alt: "Event partner card featuring a red Z emblem",
+    imagePath: "/landing-pages/sponsors/cards/Event%20(2).png",
   },
   {
     id: "sponsor-tier-04",
-    name: "Tier 4 Sponsor",
-    svgPath: "/landing-pages/sponsors/cards/card-brawl-ball.svg",
-    tier: "???????",
+    alt: "Event partner card featuring the G2M logo",
+    imagePath: "/landing-pages/sponsors/cards/Event%20(3).png",
   },
   {
     id: "sponsor-tier-05",
-    name: "Tier 5 Sponsor",
-    svgPath: "/landing-pages/sponsors/cards/card-5v5.svg",
-    tier: "?????",
+    alt: "Event partner card featuring the PS 5v5 logo",
+    imagePath: "/landing-pages/sponsors/cards/Event%20(4).png",
   },
   {
     id: "sponsor-tier-06",
-    name: "Tier 6 Sponsor",
-    svgPath: "/landing-pages/sponsors/cards/card-target.svg",
-    tier: "????",
+    alt: "Event partner card featuring the GDC logo",
+    imagePath: "/landing-pages/sponsors/cards/Event%20(5).png",
   },
 ];
 
+const EVENT_PARTNER_HEADING = "/landing-pages/sponsors/cards/EVENT%20PARTNER.png";
+
+function EventPartnerHeading({ className = "" }: { className?: string }) {
+  return (
+    <div className={`relative aspect-[437/51] ${className}`}>
+      <Image
+        src={EVENT_PARTNER_HEADING}
+        alt="Event Partner"
+        fill
+        sizes="(max-width: 639px) calc(100vw - 132px), (max-width: 1023px) 55vw, 437px"
+        className="object-contain"
+        loading="lazy"
+        decoding="async"
+      />
+    </div>
+  );
+}
+
 export default function SponsorsSection() {
   const sectionRef = useRef<HTMLElement>(null);
-  const revealedSponsorIdsRef = useRef<Set<string>>(new Set());
 
   useEffect(() => {
     const section = sectionRef.current;
@@ -65,52 +75,18 @@ export default function SponsorsSection() {
     const updateCards = () => {
       frame = 0;
 
-      // Always mark already-revealed cards so layout switches (desktop/tablet/mobile) keep them revealed
-      revealedSponsorIdsRef.current.forEach((id) => {
-        section
-          .querySelectorAll<HTMLElement>(`[data-sponsor-id="${id}"]`)
-          .forEach((el) => {
-            if (!el.classList.contains("is-revealed")) {
-              el.classList.add("is-revealed");
-            }
-          });
-      });
-
-      if (reducedMotion.matches) {
-        SPONSOR_CARDS.forEach((card) => {
-          revealedSponsorIdsRef.current.add(card.id);
-          section
-            .querySelectorAll<HTMLElement>(`[data-sponsor-id="${card.id}"]`)
-            .forEach((el) => el.classList.add("is-revealed"));
-        });
-        return;
-      }
-
-      // If all sponsor cards are revealed, no more checks are needed
-      if (revealedSponsorIdsRef.current.size >= SPONSOR_CARDS.length) return;
-
       const scrollerRect = scroller.getBoundingClientRect();
       const activationY = scroller.scrollTop + scroller.clientHeight * 0.68;
+      const cards = section.querySelectorAll<HTMLElement>(".genesis-sponsor-flip-card");
 
-      const unrevealedCards = section.querySelectorAll<HTMLElement>(
-        ".genesis-sponsor-flip-card:not(.is-revealed)",
-      );
-
-      unrevealedCards.forEach((card) => {
-        const id = card.dataset.sponsorId;
-        if (!id || revealedSponsorIdsRef.current.has(id)) return;
-
+      cards.forEach((card) => {
         const rect = card.getBoundingClientRect();
         if (rect.width > 0 && rect.height > 0) {
           const cardCenter =
             scroller.scrollTop + rect.top + rect.height / 2 - scrollerRect.top;
-          if (activationY >= cardCenter) {
-            revealedSponsorIdsRef.current.add(id);
-            // Crossing activation line adds is-revealed once per card; reverse scroll never removes it
-            section
-              .querySelectorAll<HTMLElement>(`[data-sponsor-id="${id}"]`)
-              .forEach((el) => el.classList.add("is-revealed"));
-          }
+          // Keep reveal state tied to the scroll position: reverse scrolling hides
+          // cards again, so crossing the line on the next pass replays the reveal.
+          card.classList.toggle("is-revealed", reducedMotion.matches || activationY >= cardCenter);
         }
       });
     };
@@ -197,17 +173,8 @@ export default function SponsorsSection() {
             />
           </div>
 
-          {/* SPONSORS Title Center (Steady, No Text Jitter) */}
-          <div className="relative w-[170px] sm:w-[270px] md:w-[327px] aspect-[327/68] flex-shrink-0">
-            <Image
-              src="/landing-pages/sponsors/ui/header-sponsors-title.svg"
-              alt="SPONSORS"
-              fill
-              className="object-contain drop-shadow-[0_6px_16px_rgba(0,0,0,0.8)]"
-              loading="lazy"
-              decoding="async"
-            />
-          </div>
+          {/* Event Partner Title Center */}
+          <EventPartnerHeading className="w-full min-w-0 max-w-[437px] flex-1 drop-shadow-[0_6px_16px_rgba(0,0,0,0.8)]" />
 
           {/* Gems Box Right with Pop-out Animation */}
           <div className="relative w-[52px] h-[42px] sm:w-[98px] sm:h-[78px] md:w-[124px] md:h-[100px] flex-shrink-0 animate-icon-pop-gems transition-transform duration-200 hover:scale-110 active:scale-95 cursor-default">
@@ -227,17 +194,19 @@ export default function SponsorsSection() {
 
           {/* DESKTOP & LAPTOP: Console Frame with 3-col × 2-row Grid */}
           <div className="hidden lg:flex relative w-full max-w-[880px] xl:max-w-[1000px] aspect-[947/404] flex-shrink-0 flex-col items-center justify-center my-auto">
-            {/* Console Frame with "SPONSORS" subheader tab */}
+            {/* Console frame; the supplied EVENT PARTNER artwork replaces its former tab label. */}
             <div className="absolute inset-0 pointer-events-none z-1">
               <Image
-                src="/landing-pages/sponsors/ui/console-frame-empty.svg"
-                alt="Sponsors Console Frame"
+                src="/landing-pages/sponsors/ui/console-frame-event-partner.svg"
+                alt=""
+                aria-hidden="true"
                 fill
                 className="object-contain drop-shadow-[0_12px_28px_rgba(0,0,0,0.7)]"
                 loading="lazy"
                 decoding="async"
               />
             </div>
+
 
             {/* 6 Cards Grid inside Console Frame */}
             <div className="relative z-3 w-[95%] h-[80%] mt-[5%] grid grid-cols-3 grid-rows-2 gap-x-3 gap-y-3 px-3">
@@ -252,9 +221,10 @@ export default function SponsorsSection() {
                   <div className="genesis-sponsor-flip-inner relative w-full h-full">
                     <div className="genesis-sponsor-hover-wrapper relative w-full h-full">
                       <Image
-                        src={card.svgPath}
-                        alt={card.name}
+                        src={card.imagePath}
+                        alt={card.alt}
                         fill
+                        sizes="(min-width: 1280px) 293px, 255px"
                         className="object-contain drop-shadow-[0_4px_10px_rgba(0,0,0,0.6)] group-hover:drop-shadow-[0_10px_20px_rgba(0,0,0,0.85)]"
                         loading="lazy"
                         decoding="async"
@@ -268,9 +238,6 @@ export default function SponsorsSection() {
 
           {/* TABLET / MID-WIDTH (md to lg): Clean 3-col or 2-col Grid */}
           <div className="hidden md:flex lg:hidden w-full max-w-[680px] flex-col items-center my-auto">
-            <div className="bg-blue-950/80 border border-blue-500/40 rounded-full px-5 py-1 text-xs font-bold text-cyan-300 uppercase tracking-widest mb-4 shadow-[0_0_12px_rgba(6,182,212,0.3)]">
-              Sponsors
-            </div>
             <div className="w-full grid grid-cols-2 sm:grid-cols-3 gap-4">
               {SPONSOR_CARDS.map((card) => (
                 <div
@@ -283,9 +250,10 @@ export default function SponsorsSection() {
                   <div className="genesis-sponsor-flip-inner relative w-full h-full">
                     <div className="genesis-sponsor-hover-wrapper relative w-full h-full">
                       <Image
-                        src={card.svgPath}
-                        alt={card.name}
+                        src={card.imagePath}
+                        alt={card.alt}
                         fill
+                        sizes="216px"
                         className="object-contain drop-shadow-[0_4px_10px_rgba(0,0,0,0.6)] group-hover:drop-shadow-[0_10px_20px_rgba(0,0,0,0.85)]"
                         loading="lazy"
                         decoding="async"
@@ -299,9 +267,6 @@ export default function SponsorsSection() {
 
           {/* MOBILE (< 768px): Centered Vertical Sponsor Showcase */}
           <div className="md:hidden w-full flex flex-col items-center mt-3">
-            <div className="bg-blue-950/80 border border-blue-500/40 rounded-full px-4 py-1 text-xs font-bold text-cyan-300 uppercase tracking-widest mb-3 shadow-[0_0_12px_rgba(6,182,212,0.3)]">
-              Sponsors
-            </div>
 
             <div className="w-full flex flex-col items-center gap-4 sm:gap-5 px-2 py-3">
               {SPONSOR_CARDS.map((card) => (
@@ -315,10 +280,10 @@ export default function SponsorsSection() {
                   <div className="genesis-sponsor-flip-inner relative w-full h-full">
                     <div className="genesis-sponsor-hover-wrapper relative w-full h-full transition-transform duration-200 active:scale-[0.98]">
                       <Image
-                        src={card.svgPath}
-                        alt={card.name}
+                        src={card.imagePath}
+                        alt={card.alt}
                         fill
-                        sizes="(max-width: 377px) 90vw, 340px"
+                        sizes="(max-width: 377px) 90vw, (max-width: 767px) 340px, 216px"
                         className="object-contain drop-shadow-[0_6px_14px_rgba(0,0,0,0.7)]"
                         loading="lazy"
                         decoding="async"
