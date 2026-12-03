@@ -12,9 +12,13 @@ export default function AboutSection() {
       <div className="about-bg-layer absolute inset-0 pointer-events-none overflow-hidden">
         {/* Base Scenic City: Neon Moonlit Mecha City Battle (High-Fidelity 4320x3072 Master Asset) */}
         <picture>
-          <source srcSet="/landing-pages/about/backgrounds/background-city-hq.webp" type="image/webp" />
+          <source
+            media="(max-width: 767px)"
+            srcSet="/landing-pages/optimized/about-city-background-mobile.6c586100a0dc.webp"
+            type="image/webp"
+          />
           <img
-            src="/landing-pages/about/backgrounds/background-city-hq.webp"
+            src="/landing-pages/optimized/about-city-background-desktop.877c6bc94abe.webp"
             alt="Neon Moonlit Mecha City Battle"
             loading="lazy"
             decoding="async"

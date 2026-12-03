@@ -135,6 +135,15 @@ Record material choices with status and evidence. Do not retroactively describe 
 - **Consequences:** Desktop composition and mobile navigation remain intact while phone and tablet layout can grow with content. Artwork, event information, and Timeline flag content remain unchanged.
 - **Verification / rollback:** Compare matching screenshots and attachment geometry across the requested viewport matrix, continuous resizing, landscape, and reduced motion; run lint, type generation, typecheck, build, and diff checks. Revert this ADR with its related responsive component/CSS edits if rolled back.
 
+## ADR-013: Optimize large runtime artwork and establish Lighthouse CI
+- **Status:** Accepted.
+- **Date:** 2026-12-03.
+- **Context:** Lighthouse measurements showed that image transfer dominated page weight and that expensive CSS/GSAP activity and cache lifetime should be measured on a production build. The existing oversized Timeline SVGs contain embedded raster artwork and text/vector content.
+- **Decision:** Preserve original artwork; create content-hashed optimized SVG/WebP delivery variants, serve responsive background variants, set explicit dimensions for Prize Pool badges, and crop (not stretch) the Hero floor. Apply one-year immutable caching only to content-hashed optimized assets. Pause CSS keyframe work in the inert landing content while the loading dialog is active, and defer/reduce offscreen Memories/Timeline particle work without changing the shared scroll architecture. Add mobile/desktop Lighthouse CI with three runs and warning-only budgets until repeatable results justify enforcement.
+- **Alternatives considered:** Blindly converting every SVG, globally applying immutable caching, removing animations, or making unmeasured budgets blocking.
+- **Consequences:** Static transfer falls substantially while original source files and core visual/motion behavior remain. The measured mobile LCP/performance target remains unmet and requires follow-up; local Lighthouse data is not a production-field guarantee. CI supplies repeatable lab evidence but does not itself establish release readiness.
+- **Verification / rollback:** Production build and Lighthouse CI configuration were exercised in an isolated copy; see `docs/reports/PERFORMANCE_OPTIMIZATION_2026-12-03.md`. Restore source references/config/workflow and remove the derived optimized folder together to roll back.
+
 ## New decision template
 ```
 ## ADR-XXX: Title

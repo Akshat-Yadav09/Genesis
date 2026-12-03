@@ -50,6 +50,7 @@ export function createTimelineParticles(
   let direction = 1;
   let carry = 0;
   let inView = false;
+  let intersectsScroller = false;
   let top = 0;
   let bottom = 0;
   let center = 0;
@@ -237,6 +238,13 @@ export function createTimelineParticles(
     previousPosition = position;
     if (distance === 0 || !enabled()) return;
 
+    // Scroll events belong to the whole page scroller. Avoid geometry reads
+    // for every event while the particle track is outside its visible root.
+    if (!intersectsScroller) {
+      if (frame || active > 0) stop();
+      return;
+    }
+
     const elapsed = lastMovement === null ? SCROLL_PAUSE_MS : timestamp - lastMovement;
     lastMovement = timestamp;
     const wasInView = inView;
@@ -279,8 +287,9 @@ export function createTimelineParticles(
 
   // Observe ancestor and viewport clipping even when hiding the track does not scroll the scroller.
   const intersection = new IntersectionObserver(([entry]) => {
-    if (!entry.isIntersecting && entry.time >= lastMeasurement) stop();
-  });
+    intersectsScroller = entry.isIntersecting;
+    if (!intersectsScroller && entry.time >= lastMeasurement) stop();
+  }, { root: scroller });
   intersection.observe(track);
   const resize = new ResizeObserver(refreshActiveSlice);
   resize.observe(track);

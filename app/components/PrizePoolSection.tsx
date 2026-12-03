@@ -50,14 +50,23 @@ export default function PrizePoolSection() {
     >
       {/* ── 1. COSMIC BRAWL STARS BACKGROUND LAYERS ──────── */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden z-0">
+        <picture className="absolute inset-0 block">
+          <source
+            media="(max-width: 767px)"
+            srcSet="/landing-pages/optimized/cosmic-background-mobile.260bef6c0221.webp"
+            type="image/webp"
+          />
+          <img
+            loading="lazy"
+            decoding="async"
+            src="/landing-pages/optimized/cosmic-background-desktop.a0d74fae8704.webp"
+            alt=""
+            aria-hidden="true"
+            className="absolute inset-0 w-full h-full object-cover object-center"
+          />
+        </picture>
         <img loading="lazy" decoding="async"
-          src="/landing-pages/shared/backgrounds/cosmic-background.webp"
-          alt=""
-          aria-hidden="true"
-          className="absolute inset-0 w-full h-full object-cover object-center"
-        />
-        <img loading="lazy" decoding="async"
-          src="/landing-pages/prize-pool/backgrounds/bg-blue-icons.svg"
+          src="/landing-pages/optimized/prize-background-icons.e5abc3c53535.svg"
           alt=""
           aria-hidden="true"
           className="absolute inset-0 w-full h-full object-cover object-center opacity-85 mix-blend-screen"
@@ -127,7 +136,7 @@ export default function PrizePoolSection() {
               title="Woody Colt"
             >
               <img loading="lazy" decoding="async"
-                src="/landing-pages/prize-pool/characters/woody.svg"
+                src="/landing-pages/optimized/prize-woody.8099de5135f4.svg"
                 alt="Woody"
                 className="w-full h-full object-contain pointer-events-none"
               />
@@ -274,6 +283,8 @@ export default function PrizePoolSection() {
             <article className="prize-mobile-reward-card">
               <img loading="lazy" decoding="async"
                 src="/landing-pages/prize-pool/badges/badge-main-1st.svg"
+                width={246}
+                height={316}
                 alt="1st Place ₹17,500"
                 className="prize-mobile-reward-art"
               />
@@ -282,6 +293,8 @@ export default function PrizePoolSection() {
               <img loading="lazy" decoding="async"
                 src="/landing-pages/prize-pool/badges/badge-main-2nd.svg"
                 alt="2nd Place ₹15,000"
+                width={246}
+                height={304}
                 className="prize-mobile-reward-art"
               />
             </article>
@@ -289,12 +302,14 @@ export default function PrizePoolSection() {
               <img loading="lazy" decoding="async"
                 src="/landing-pages/prize-pool/badges/badge-main-3rd.svg"
                 alt="3rd Place ₹12,500"
+                width={247}
+                height={306}
                 className="prize-mobile-reward-art"
               />
             </article>
           </div>
           <div className="prize-mobile-character prize-mobile-character-woody" aria-hidden="true">
-            <img loading="lazy" decoding="async" src="/landing-pages/prize-pool/characters/woody.svg" alt="" className="w-full h-full object-contain object-bottom" />
+            <img loading="lazy" decoding="async" src="/landing-pages/optimized/prize-woody.8099de5135f4.svg" alt="" className="w-full h-full object-contain object-bottom" />
           </div>
         </section>
 
@@ -324,6 +339,8 @@ export default function PrizePoolSection() {
             <article className="prize-mobile-reward-card">
               <img loading="lazy" decoding="async"
                 src="/landing-pages/prize-pool/badges/badge-vr-1st.svg"
+                width={276}
+                height={352}
                 alt="VR 1st Place ₹10,000"
                 className="prize-mobile-reward-art"
               />
@@ -332,6 +349,8 @@ export default function PrizePoolSection() {
               <img loading="lazy" decoding="async"
                 src="/landing-pages/prize-pool/badges/badge-vr-2nd.svg"
                 alt="VR 2nd Place ₹5,000"
+                width={276}
+                height={340}
                 className="prize-mobile-reward-art"
               />
             </article>

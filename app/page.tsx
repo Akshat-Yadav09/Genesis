@@ -924,7 +924,7 @@ export default function Home() {
             fill
             sizes="100vw"
             priority
-            className="object-fill object-bottom select-none pointer-events-none"
+            className="object-cover object-bottom select-none pointer-events-none"
           />
         </div>
 

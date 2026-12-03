@@ -561,6 +561,15 @@ body {
   backface-visibility: hidden;
 }
 
+/* Keep the landing-page keyframes idle beneath the full-screen loading UI.
+   Removing inert resumes each animation from its paused position. */
+.contents[inert],
+.contents[inert] *,
+.contents[inert] *::before,
+.contents[inert] *::after {
+  animation-play-state: paused !important;
+}
+
 /* ── Brawl Stars Sponsors Animations & Utilities ─────────── */
 @keyframes coin-float {
 

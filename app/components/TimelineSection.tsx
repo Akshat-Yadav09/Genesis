@@ -9,7 +9,7 @@ const stages = [
     step: "01",
     title: "Registration",
     sub: "Unstop & IndieConnect",
-    asset: "/landing-pages/timeline/stages/stage-registration.svg",
+    asset: "/landing-pages/optimized/stage-registration.3bd162aafaea.svg",
     backAsset: "/landing-pages/timeline/stages/stage-registration-back.webp",
     backFallback: "/landing-pages/timeline/stages/stage-registration-back.png",
     side: "left",
@@ -19,7 +19,7 @@ const stages = [
     step: "02",
     title: "Round 1 — Online",
     sub: "Online Tournament",
-    asset: "/landing-pages/timeline/stages/stage-round1.svg",
+    asset: "/landing-pages/optimized/stage-round1.1d2b10a1fe19.svg",
     backAsset: "/landing-pages/timeline/stages/stage-round1-back.webp",
     backFallback: "/landing-pages/timeline/stages/stage-round1-back.png",
     side: "right",
@@ -29,7 +29,7 @@ const stages = [
     step: "03",
     title: "Round 2 — Offline",
     sub: "Offline Showdown",
-    asset: "/landing-pages/timeline/stages/stage-round2.svg",
+    asset: "/landing-pages/optimized/stage-round2.379a90ddf99c.svg",
     backAsset: "/landing-pages/timeline/stages/stage-round2-back.webp",
     backFallback: "/landing-pages/timeline/stages/stage-round2-back.png",
     side: "left",
@@ -39,7 +39,7 @@ const stages = [
     step: "04",
     title: "Results",
     sub: "Grand Champions",
-    asset: "/landing-pages/timeline/stages/stage-result.svg",
+    asset: "/landing-pages/optimized/stage-result.645c6526be1e.svg",
     backAsset: "/landing-pages/timeline/stages/stage-result-back.webp",
     backFallback: "/landing-pages/timeline/stages/stage-result-back.png",
     side: "right",
@@ -197,7 +197,21 @@ export default function TimelineSection({ scrollContainerRef }: TimelineSectionP
   return (
     <section ref={sectionRef} id="timeline" className="genesis-timeline relative w-full overflow-x-clip overflow-y-visible bg-[#030015] text-white" aria-labelledby="timeline-heading">
       <div className="absolute inset-0 pointer-events-none">
-        <img loading="lazy" decoding="async" src="/landing-pages/shared/backgrounds/cosmic-background.webp" alt="" aria-hidden="true" className="h-full w-full object-cover opacity-75" />
+        <picture className="absolute inset-0 block">
+          <source
+            media="(max-width: 767px)"
+            srcSet="/landing-pages/optimized/cosmic-background-mobile.260bef6c0221.webp"
+            type="image/webp"
+          />
+          <img
+            loading="lazy"
+            decoding="async"
+            src="/landing-pages/optimized/cosmic-background-desktop.a0d74fae8704.webp"
+            alt=""
+            aria-hidden="true"
+            className="h-full w-full object-cover opacity-75"
+          />
+        </picture>
         <div className="absolute inset-0 bg-[#030015]/35" />
       </div>
 

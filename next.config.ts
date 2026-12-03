@@ -19,6 +19,16 @@ const nextConfig: NextConfig = {
         ],
       },
       {
+        // Optimized assets use content-hashed names, so immutable caching is safe.
+        source: "/landing-pages/optimized/:path*",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=31536000, immutable",
+          },
+        ],
+      },
+      {
         source: "/assets/:path*",
         headers: [
           {

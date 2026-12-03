@@ -186,7 +186,11 @@ export default function MemoriesSection({ scrollContainerRef }: MemoriesSectionP
         const vh = rect.height || window.innerHeight;
 
         const geom = computeMorphGeometry(vw, vh);
-        setTileDimensions({ w: geom.tileW, h: geom.tileH });
+        setTileDimensions((current) =>
+          current.w === geom.tileW && current.h === geom.tileH
+            ? current
+            : { w: geom.tileW, h: geom.tileH },
+        );
 
         const tiles = tilesRef.current;
 
@@ -290,11 +294,34 @@ export default function MemoriesSection({ scrollContainerRef }: MemoriesSectionP
       }, sectionRef);
     };
 
-    buildAnimation();
+    const section = sectionRef.current;
+    if (!section) return;
 
-    // Recalculate geometry when the stage or viewport changes.
+    // The morph only contributes work once this long section approaches the
+    // viewport. Build it one scroller-height early so fast scrolling still
+    // reaches the initialized start state before the section is visible.
+    let initialized = false;
+    const initializeAnimation = () => {
+      if (initialized) return;
+      initialized = true;
+      buildAnimation();
+    };
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) initializeAnimation();
+      },
+      {
+        root: scroller,
+        rootMargin: `${Math.max(1, scroller.clientHeight)}px 0px`,
+      },
+    );
+    observer.observe(section);
+
+    // Recalculate geometry when the stage or viewport changes, but only after
+    // the scroll animation has been initialized.
     let resizeTimer: ReturnType<typeof setTimeout>;
     const handleResize = () => {
+      if (!initialized) return;
       clearTimeout(resizeTimer);
       resizeTimer = setTimeout(() => {
         buildAnimation();
@@ -307,6 +334,7 @@ export default function MemoriesSection({ scrollContainerRef }: MemoriesSectionP
     if (stageRef.current) resizeObserver.observe(stageRef.current);
 
     return () => {
+      observer.disconnect();
       window.removeEventListener("resize", handleResize);
       resizeObserver.disconnect();
       clearTimeout(resizeTimer);

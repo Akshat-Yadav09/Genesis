@@ -48,6 +48,7 @@ Every release claim records the command or manual procedure, result, artifact or
 - [ ] Large images and media under `public/landing-pages/` use intentional dimensions, formats, loading priorities and transfer budgets.
 - [ ] Production-build Web Vitals, bundle/media size and main-thread/WebGL baselines are measured for affected journeys when tooling exists.
 - [ ] Lab, field and source-inspection results are distinguished; no universal budget is invented without owner agreement.
+- [ ] Lighthouse CI audits the production build on mobile and desktop with three runs per viewport; initial budgets are advisory until repeatable results justify enforcing them.
 - [ ] Title/description, canonical policy, social metadata, robots/sitemap, structured event data and link health are checked as applicable.
 - [ ] Mobile, low-end/reduced-motion and Memories WebGL fallback risks are recorded.
 
