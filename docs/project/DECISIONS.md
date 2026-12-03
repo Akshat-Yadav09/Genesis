@@ -108,6 +108,15 @@ Record material choices with status and evidence. Do not retroactively describe 
 - **Consequences:** Predictable, smooth scroll navigation through Memories on desktop and mobile; robust photo enlargement across multiple section visits; accessible hover interactions; clean visual hierarchy across section transitions.
 - **Verification:** Automated multi-cycle Playwright tests (`scratch/test_enlargement_cycles.js`), full responsive audits (1440px, 768px, 390px, 320px), and clean passes on `npm run lint`, `npx next typegen`, `npx tsc --noEmit`, and `npm run build`.
 
+## ADR-010: Separate production evidence into four focused skills
+- **Status:** Accepted.
+- **Date:** 2026-12-03.
+- **Context:** The existing skill set was strong in UI, accessibility and motion but production review had only broad references to testing, security, measured performance/SEO and operations. A single final-review skill could encourage checklist-only claims and duplicated audits.
+- **Decision:** Add `genesis-testing-qa`, `genesis-security-hardening`, `genesis-performance-seo`, and `genesis-observability-release`. Each owns a distinct evidence contract. Keep `genesis-production-review` read-only and make it aggregate evidence using explicit Pass/Fail/Not run/Not applicable states. Do not add CI gates until their underlying tools and scripts are actually configured.
+- **Alternatives considered:** Expand only `genesis-production-review`; add unconfigured CI placeholders; create new agent roles for every discipline.
+- **Consequences:** Production gaps are visible and attributable without prompt duplication or false passes. The main agent remains integration/release owner, browser QA supplies testing evidence, and the production reviewer remains the final aggregator. Tooling and CI automation remain follow-up implementation work.
+- **Verification / rollback:** Validate all skill frontmatter, inspect cross-references, parse TOML, and review the diff. Roll back the four skill directories and aligned documentation/agent prompt changes together if routing becomes ambiguous.
+
 ## New decision template
 ```
 ## ADR-XXX: Title

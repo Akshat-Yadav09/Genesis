@@ -9,6 +9,10 @@ Each skill is a project-local folder inside `.agents/skills/<name>/SKILL.md`. It
 | `genesis-gsap-scroll` | Timeline/Memories GSAP and scroll animation | Simple CSS hover |
 | `genesis-motion-react` | Optional React state/presence/gesture transitions | Existing GSAP-controlled sequences |
 | `genesis-accessibility-ux` | Keyboard, FAQ, mobile nav, contrast and reduced motion audits | Backend-only tasks |
+| `genesis-testing-qa` | Risk-based browser journeys, automated/manual QA, accessibility and visual evidence | Design critique without verification |
+| `genesis-security-hardening` | Threat models, headers/CSP, secrets, dependencies, routes and supply-chain controls | Generic review without a security scope |
+| `genesis-performance-seo` | Measured loading/interaction performance, bundles, WebGL, metadata and indexability | Purely aesthetic animation changes |
+| `genesis-observability-release` | Production signals, staging/release evidence, rollback and post-deploy checks | Deploying or changing monitoring without approval |
 | `genesis-production-review` | Pre-merge review, regression assessment, release readiness | Unscoped redesign |
 | `design-taste-frontend` | Visual direction, typography, composition, visual identity | Project architecture, factual content, or final release gates |
 | `ui-ux-pro-max` | Design systems, responsive layout, usability research and implementation guidance | Replacing established Genesis tokens or component contracts without review |
@@ -20,8 +24,12 @@ Each skill is a project-local folder inside `.agents/skills/<name>/SKILL.md`. It
 2. **Improve hero hover and decorative movement:** `$genesis-css-animation`; check keyboard and reduced motion.
 3. **Fix jerky Timeline or Memories scroll:** `$genesis-gsap-scroll`; retain existing GSAP architecture.
 4. **Add dynamic menu/presence animation:** Evaluate whether CSS is sufficient; if not, `$genesis-motion-react` and approved `npm install motion`.
-5. **Before a pull request:** `$genesis-production-review`, plus regular CI.
-6. **Choose general design expertise deliberately:** use `$design-taste-frontend` to set visual direction, `$ui-ux-pro-max` to resolve system/layout/usability decisions, and `$impeccable` to critique and polish. Do not run all three by default.
+5. **Verify a feature:** `$genesis-testing-qa` converts acceptance criteria into repeatable browser/manual evidence; combine with `$genesis-accessibility-ux` when semantics, focus or responsive behavior changed.
+6. **Harden a trust boundary:** `$genesis-security-hardening` for route, embed, header, dependency, secret or CI risks.
+7. **Measure performance or discovery:** `$genesis-performance-seo` for Web Vitals/bundles/media/WebGL and metadata/indexability evidence.
+8. **Prepare a release:** `$genesis-observability-release` for signals, owners, staging, rollback and post-deploy checks. It never authorizes deployment.
+9. **Before a pull request or release:** `$genesis-production-review` aggregates deterministic checks and focused evidence. Missing evidence stays `Not run`; it is not recreated as a checkbox pass.
+10. **Choose general design expertise deliberately:** use `$design-taste-frontend` to set visual direction, `$ui-ux-pro-max` to resolve system/layout/usability decisions, and `$impeccable` to critique and polish. Do not run all three by default.
 
 ## Copyable agent prompts
 
@@ -35,10 +43,16 @@ Each skill is a project-local folder inside `.agents/skills/<name>/SKILL.md`. It
 > Use `$genesis-motion-react` to propose a single React interaction where Motion adds clear value over CSS/GSAP. Do not install it until you explain why. Include reduced-motion and performance considerations.
 
 **Review before merge:**
-> Use `$genesis-production-review` to review my diff against `main`, including site facts, broken images, keyboard behavior, motion collisions, and lint/type/build status. Report severity, file paths and exact validation performed. Do not modify or merge.
+> Use `$genesis-production-review` to review my diff against `main`. Aggregate actual evidence from `$genesis-testing-qa`, `$genesis-security-hardening`, `$genesis-performance-seo`, and `$genesis-observability-release` where applicable. Report a Pass/Fail/Not run/Not applicable matrix, severity, file paths and exact validation performed. Do not modify, merge or deploy.
+
+**Test a release candidate:**
+> Use `$genesis-testing-qa` on the supplied preview URL and build. Cover `/`, `/brochure`, navigation/mobile menu, CTA, FAQ, keyboard, reduced motion, console/network errors, and changed interactions. Use synthetic data and report automated and manual evidence separately.
+
+**Security and operational readiness:**
+> Use `$genesis-security-hardening` to inspect the changed trust boundaries and `$genesis-observability-release` to assess signals, rollback and post-deploy readiness. Do not access secrets or mutate production. Mark every unverified control explicitly.
 
 ## Skill design rule
-Keep shared project rules in `../../AGENTS.md` and `ANIMATION_SYSTEM.md`. Keep skills short and task-focused. If two skills duplicate instructions, consolidate rather than expanding the prompt surface.
+Keep shared project rules in `../../AGENTS.md` and `ANIMATION_SYSTEM.md`. Keep skills short and task-focused. Testing owns verification evidence; security owns threat/control evidence; performance/SEO owns measurements; observability/release owns operational evidence; production review only aggregates them. If two skills duplicate instructions, consolidate rather than expanding the prompt surface.
 
 ## Installed upstream skills
 
