@@ -647,7 +647,7 @@ export default function Home() {
               aria-label="Sponsors"
             >
               <Image
-                src="/landing-pages/home/ui/nav-sponsors.webp"
+                src="/landing-pages/home/ui/nav-sponsors.png"
                 alt="SPONSORS"
                 width={195}
                 height={44}
@@ -828,9 +828,11 @@ export default function Home() {
           className="hero-register absolute left-1/2 -translate-x-1/2 z-28 flex flex-col items-center pointer-events-auto gpu-accel"
           style={{ bottom: "34.5%" }}
         >
-          <button
-            type="button"
-            onClick={handleRegisterClick}
+          <a
+            href="https://YOUR-REGISTRATION-URL"
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => sounds.playRegister()}
             className="cursor-pointer relative transition-all duration-200 hover:scale-108 active:scale-95 group focus:outline-none"
             aria-label="Register for Genesis Tournament"
           >
@@ -841,9 +843,8 @@ export default function Home() {
               height={125}
               className="w-[210px] md:w-[250px] lg:w-[275px] h-auto object-contain drop-shadow-[0_8px_20px_rgba(0,0,0,0.85)]"
             />
-            {/* Particle sparkles on hover */}
             <div className="absolute -inset-3 bg-amber-400/20 rounded-2xl blur-xl opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none" />
-          </button>
+          </a>
         </div>
 
         {/* ── CHARACTERS ROW (STANDING BEHIND THE CURVED WALL) ── */}
