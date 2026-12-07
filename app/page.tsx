@@ -829,7 +829,7 @@ export default function Home() {
           style={{ bottom: "34.5%" }}
         >
           <a
-            href="https://YOUR-REGISTRATION-URL"
+            href="https://unstop.com/o/ndMTuP5?lb=Op1g5Qp5&utm_medium=Share&utm_source=online_coding_challenge&utm_campaign=Arvrnahq61376"
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => sounds.playRegister()}
