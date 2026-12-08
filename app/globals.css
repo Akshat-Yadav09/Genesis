@@ -1935,6 +1935,23 @@ body {
   z-index: 2;
 }
 
+.genesis-timeline-stage-static-back .genesis-timeline-card-front {
+  display: none;
+}
+
+.genesis-timeline-stage-static-back .genesis-timeline-card-back,
+.genesis-timeline-stage.is-revealed.genesis-timeline-stage-static-back .genesis-timeline-card-back {
+  transform: none;
+  opacity: 1;
+  z-index: 2;
+  transition: none;
+}
+
+.genesis-timeline-card-static-back {
+  pointer-events: none;
+  cursor: default;
+}
+
 .genesis-timeline-marker {
   grid-column: 2;
   grid-row: 1;

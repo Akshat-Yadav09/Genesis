@@ -11,7 +11,8 @@ const stages = [
     title: "Registration",
     sub: "Unstop & IndieConnect",
     asset: "/landing-pages/optimized/stage-registration.3bd162aafaea.svg",
-    backAsset: "/landing-pages/timeline/stages/stage-registration-back.webp",
+    backAsset: "/landing-pages/optimized/stage-registration.3bd162aafaea.svg",
+    staticBack: true,
     side: "left",
     details: ["Platforms: Unstop & IndieConnect", "Opening date: To be announced", "Closing date: To be announced"],
   },
@@ -20,7 +21,8 @@ const stages = [
     title: "Round 1 — Online",
     sub: "Online Tournament",
     asset: "/landing-pages/optimized/stage-round1.1d2b10a1fe19.svg",
-    backAsset: "/landing-pages/timeline/stages/stage-round1-back.webp",
+    backAsset: "/landing-pages/timeline/stages/event-special-2.png",
+    staticBack: false,
     side: "right",
     details: ["Format: Online", "Start date: To be announced", "End date: To be announced"],
   },
@@ -29,7 +31,8 @@ const stages = [
     title: "Round 2 — Offline",
     sub: "Offline Showdown",
     asset: "/landing-pages/optimized/stage-round2.379a90ddf99c.svg",
-    backAsset: "/landing-pages/timeline/stages/stage-round2-back.webp",
+    backAsset: "/landing-pages/timeline/stages/event-special-1.png",
+    staticBack: false,
     side: "left",
     details: ["Format: Offline", "Dates: To be announced", "Venue: To be announced"],
   },
@@ -38,7 +41,8 @@ const stages = [
     title: "Results",
     sub: "Grand Champions",
     asset: "/landing-pages/optimized/stage-result.645c6526be1e.svg",
-    backAsset: "/landing-pages/timeline/stages/stage-result-back.webp",
+    backAsset: "/landing-pages/timeline/stages/event-special.png",
+    staticBack: false,
     side: "right",
     details: ["Announcement date: To be announced", "Additional details: To be announced"],
   },
@@ -228,14 +232,17 @@ export default function TimelineSection({ scrollContainerRef }: TimelineSectionP
         </div>
         <div className="genesis-timeline-stages">
           {stages.map((stage) => (
-            <article key={stage.step} className={`genesis-timeline-stage genesis-timeline-stage-${stage.side}`}>
+            <article
+              key={stage.step}
+              className={`genesis-timeline-stage genesis-timeline-stage-${stage.side}${stage.staticBack ? " genesis-timeline-stage-static-back" : ""}`}
+            >
               <div
-                className="genesis-timeline-card"
-                role="button"
-                tabIndex={0}
-                aria-label={`Stage ${stage.step}: ${stage.title} flash card. Click to flip.`}
-                onClick={handleCardClick}
-                onKeyDown={handleCardKeyDown}
+                className={`genesis-timeline-card${stage.staticBack ? " genesis-timeline-card-static-back" : ""}`}
+                role={stage.staticBack ? undefined : "button"}
+                tabIndex={stage.staticBack ? undefined : 0}
+                aria-label={stage.staticBack ? undefined : `Stage ${stage.step}: ${stage.title} flash card. Click to flip.`}
+                onClick={stage.staticBack ? undefined : handleCardClick}
+                onKeyDown={stage.staticBack ? undefined : handleCardKeyDown}
               >
                 <div className="genesis-timeline-card-inner">
                   <div className="genesis-timeline-card-front">
