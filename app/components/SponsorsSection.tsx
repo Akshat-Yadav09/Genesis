@@ -1,8 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef } from "react";
-import Image from "next/image";
-import { sounds } from "../lib/sound";
+import Image, { getImageProps } from "next/image";
 
 interface SponsorCardData {
   id: string;
@@ -44,6 +43,13 @@ const SPONSOR_CARDS: SponsorCardData[] = [
 ];
 
 const EVENT_PARTNER_HEADING = "/landing-pages/sponsors/cards/EVENT%20PARTNER.png";
+const { props: mobileBackground } = getImageProps({
+  src: "/landing-pages/sponsors/backgrounds/cosmic-brawl-stars-pattern-hd.webp",
+  alt: "",
+  width: 2974,
+  height: 2116,
+  sizes: "100vw",
+});
 
 function EventPartnerHeading({ className = "" }: { className?: string }) {
   return (
@@ -117,14 +123,6 @@ export default function SponsorsSection() {
     };
   }, []);
 
-  const handleCardHover = () => {
-    sounds.playHover();
-  };
-
-  const handleCardClick = () => {
-    sounds.playClick();
-  };
-
   return (
     <section
       ref={sectionRef}
@@ -138,17 +136,24 @@ export default function SponsorsSection() {
         boxSizing: "border-box",
       }}
     >
-      {/* ── Background Cosmic Texture ─────────────────────── */}
-      <div className="absolute inset-0 pointer-events-none z-0 overflow-hidden">
-        <Image
-          src="/landing-pages/sponsors/backgrounds/cosmic-brawl-stars-pattern-hd.webp"
-          alt="Cosmic Brawl Stars Pattern"
-          fill
-          sizes="100vw"
-          className="object-cover opacity-85 mix-blend-screen select-none pointer-events-none"
-          loading="lazy"
-          decoding="async"
-        />
+      {/* Event Partner arena background */}
+      <div className="absolute inset-0 pointer-events-none z-0 overflow-hidden" aria-hidden="true">
+        <picture className="absolute inset-0 block">
+          <source
+            media="(width < 48rem)"
+            srcSet={mobileBackground.srcSet}
+            sizes={mobileBackground.sizes}
+          />
+          <Image
+            src="/landing-pages/sponsors/backgrounds/genesis-event-partner-bg.webp"
+            alt=""
+            fill
+            sizes="100vw"
+            className="object-cover object-center max-md:opacity-85 max-md:mix-blend-screen"
+            loading="lazy"
+            decoding="async"
+          />
+        </picture>
         {/* Soft vignette overlay */}
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_0%,rgba(3,0,21,0.3)_60%,rgba(3,0,21,0.8)_100%)] pointer-events-none" />
         {/* Subtle Edge Transitions: Visual continuity between Prize Pool above and FAQs below */}
@@ -214,8 +219,6 @@ export default function SponsorsSection() {
                 <div
                   key={card.id}
                   data-sponsor-id={card.id}
-                  onMouseEnter={handleCardHover}
-                  onClick={handleCardClick}
                   className="genesis-sponsor-flip-card relative w-full h-full flex items-center justify-center cursor-pointer select-none group"
                 >
                   <div className="genesis-sponsor-flip-inner relative w-full h-full">
@@ -243,8 +246,6 @@ export default function SponsorsSection() {
                 <div
                   key={card.id}
                   data-sponsor-id={card.id}
-                  onMouseEnter={handleCardHover}
-                  onClick={handleCardClick}
                   className="genesis-sponsor-flip-card relative w-full aspect-[320/180] flex items-center justify-center cursor-pointer select-none group"
                 >
                   <div className="genesis-sponsor-flip-inner relative w-full h-full">
@@ -273,8 +274,6 @@ export default function SponsorsSection() {
                 <div
                   key={card.id}
                   data-sponsor-id={card.id}
-                  onMouseEnter={handleCardHover}
-                  onClick={handleCardClick}
                   className="genesis-sponsor-flip-card relative w-[90%] max-w-[340px] aspect-[320/180] flex items-center justify-center cursor-pointer select-none group"
                 >
                   <div className="genesis-sponsor-flip-inner relative w-full h-full">

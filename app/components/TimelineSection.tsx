@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, type RefObject } from "react";
 import Image from "next/image";
-import { sounds } from "../lib/sound";
 import { createTimelineParticles } from "../lib/timelineParticles";
 
 const stages = [
@@ -183,14 +182,12 @@ export default function TimelineSection({ scrollContainerRef }: TimelineSectionP
   }, [scrollContainerRef]);
 
   const handleCardClick = (e: React.MouseEvent<HTMLDivElement>) => {
-    sounds.playClick();
     e.currentTarget.classList.toggle("is-user-flipped");
   };
 
   const handleCardKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
     if (e.key === "Enter" || e.key === " ") {
       e.preventDefault();
-      sounds.playClick();
       e.currentTarget.classList.toggle("is-user-flipped");
     }
   };

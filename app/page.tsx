@@ -2,7 +2,6 @@
 
 import React, { useState, useEffect, useRef } from "react";
 import Image from "next/image";
-import { sounds } from "./lib/sound";
 import CountdownSection from "./components/CountdownSection";
 import AboutSection from "./components/AboutSection";
 import TimelineSection from "./components/TimelineSection";
@@ -224,7 +223,6 @@ export default function Home() {
 
   const handleLogoMouseEnter = () => {
     setIsLogoHovered(true);
-    sounds.playHover();
   };
 
   const handleLogoMouseLeave = () => {
@@ -239,7 +237,6 @@ export default function Home() {
     const destination = document.getElementById(sectionId);
     if (!scroller || !destination || !scroller.contains(destination)) return;
 
-    sounds.playClick();
     destination.scrollIntoView({
       behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
       block: "start",
@@ -252,25 +249,17 @@ export default function Home() {
     setIsMobileMenuOpen(false);
   };
 
-  const handleRegisterClick = () => {
-    sounds.playRegister();
-    document.getElementById("about")?.scrollIntoView({ behavior: "smooth" });
-  };
-
   const handleColtClick = () => {
-    sounds.playLaser();
     setColtRecoil(true);
     setTimeout(() => setColtRecoil(false), 260);
   };
 
   const handleLeonClick = () => {
-    sounds.playShuriken();
     setLeonActive(true);
     setTimeout(() => setLeonActive(false), 380);
   };
 
   const handleTelescopeClick = () => {
-    sounds.playClick();
     setTelescopeGlint(true);
     setTimeout(() => setTelescopeGlint(false), 320);
   };
@@ -832,7 +821,6 @@ export default function Home() {
             href="https://unstop.com/o/ndMTuP5?lb=Op1g5Qp5&utm_medium=Share&utm_source=online_coding_challenge&utm_campaign=Arvrnahq61376"
             target="_blank"
             rel="noopener noreferrer"
-            onClick={() => sounds.playRegister()}
             className="cursor-pointer relative transition-all duration-200 hover:scale-108 active:scale-95 group focus:outline-none"
             aria-label="Register for Genesis Tournament"
           >
@@ -1008,7 +996,6 @@ export default function Home() {
         <button
           type="button"
           onClick={() => {
-            sounds.playClick();
             document.getElementById("hero")?.scrollIntoView({ behavior: "smooth" });
           }}
           className={`w-3.5 h-3.5 rounded-full transition-all duration-300 border-2 cursor-pointer ${
@@ -1022,7 +1009,6 @@ export default function Home() {
         <button
           type="button"
           onClick={() => {
-            sounds.playClick();
             document.getElementById("about")?.scrollIntoView({ behavior: "smooth" });
           }}
           className={`w-3.5 h-3.5 rounded-full transition-all duration-300 border-2 cursor-pointer ${
@@ -1036,7 +1022,6 @@ export default function Home() {
         <button
           type="button"
           onClick={() => {
-            sounds.playClick();
             document.getElementById("timeline")?.scrollIntoView({ behavior: "smooth" });
           }}
           className={`w-3.5 h-3.5 rounded-full transition-all duration-300 border-2 cursor-pointer ${
@@ -1050,7 +1035,6 @@ export default function Home() {
         <button
           type="button"
           onClick={() => {
-            sounds.playClick();
             document.getElementById("prizepool")?.scrollIntoView({ behavior: "smooth" });
           }}
           className={`w-3.5 h-3.5 rounded-full transition-all duration-300 border-2 cursor-pointer ${
@@ -1064,7 +1048,6 @@ export default function Home() {
         <button
           type="button"
           onClick={() => {
-            sounds.playClick();
             document.getElementById("sponsors")?.scrollIntoView({ behavior: "smooth" });
           }}
           className={`w-3.5 h-3.5 rounded-full transition-all duration-300 border-2 cursor-pointer ${
@@ -1078,7 +1061,6 @@ export default function Home() {
         <button
           type="button"
           onClick={() => {
-            sounds.playClick();
             document.getElementById("faq")?.scrollIntoView({ behavior: "smooth" });
           }}
           className={`w-3.5 h-3.5 rounded-full transition-all duration-300 border-2 cursor-pointer ${

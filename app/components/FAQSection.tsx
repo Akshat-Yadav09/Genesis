@@ -4,7 +4,6 @@ import Image from "next/image";
 import { useCallback, useState } from "react";
 import { FAQ_DATA, type FAQCategory } from "../data/faqData";
 import FAQAccordionItem from "./FAQAccordionItem";
-import { sounds } from "../lib/sound";
 import "../styles/faq-section.css";
 
 const CATEGORIES: FAQCategory[] = ["general", "technical", "prizes", "logistics"];
@@ -16,7 +15,6 @@ export default function FAQSection() {
   function handleCategoryChange(category: FAQCategory) {
     if (category === activeCategory) return;
 
-    sounds.playClick();
     setActiveCategory(category);
     setExpandedQuestionId(null);
   }
@@ -66,11 +64,6 @@ export default function FAQSection() {
                 aria-controls="faq-category-panel"
                 data-active={isActive}
                 onClick={() => handleCategoryChange(category)}
-                onMouseEnter={() => {
-                  if (window.matchMedia("(hover: hover)").matches) {
-                    sounds.playHover();
-                  }
-                }}
                 className="faq-category-button"
               >
                 <span className="faq-category-label">{label}</span>
