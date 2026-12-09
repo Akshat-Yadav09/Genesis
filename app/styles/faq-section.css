@@ -2,7 +2,12 @@
   position: relative;
   z-index: 10;
   flex: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
   width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
   padding-block: clamp(36px, 7vw, 64px) 16px;
   padding-inline: clamp(16px, 4vw, 28px);
   color: #fff;
@@ -19,6 +24,7 @@
   grid-template-columns: minmax(0, 1fr);
   align-items: start;
   gap: clamp(16px, 3vw, 24px);
+  width: 100%;
   max-width: 1160px;
   margin-inline: auto;
 }
