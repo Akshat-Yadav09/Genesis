@@ -166,7 +166,7 @@ export default function ContactSection() {
           </a>
         </nav>
         <div className="genesis-contact__attribution">
-          <p>GENESIS 6 • GDXR Club, Army Institute of Technology, Pune</p>
+          <p>Website by A.R.A.</p>
           <a className="genesis-contact__back-to-top" href="#hero">
             Back to top <span aria-hidden="true">↑</span>
           </a>

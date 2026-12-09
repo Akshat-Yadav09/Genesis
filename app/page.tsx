@@ -578,7 +578,7 @@ export default function Home() {
 
         {/* ── TOP NAVIGATION BAR ─────────────────────────────── */}
         <header className="hero-header absolute top-0 left-0 right-0 z-30 flex items-start justify-between px-6 pt-2 pointer-events-none">
-          {/* Right-side GDAI Club Banner (External link to IndieConnect in new tab) */}
+          {/* Right-side GDAI banner (external link to IndieConnect in new tab) */}
           <a
             href="https://gdai.in/"
             target="_blank"
@@ -587,18 +587,18 @@ export default function Home() {
             style={{
               right: "var(--gdai-right-offset, 20px)",
             }}
-            aria-label="Visit IndieConnect (GDAI Club) - Opens in new tab"
+            aria-label="Visit GDAI (IndieConnect) - Opens in new tab"
           >
             <div className="hero-gdai-sway relative" style={{ animation: "banner-sway 4s ease-in-out infinite" }}>
               <Image
                 src="/landing-pages/home/ui/group-1000012449.webp"
-                alt="GDAI Club Emblem"
+                alt="GDAI emblem"
                 width={70}
                 height={123}
                 className="drop-shadow-[0_4px_10px_rgba(220,38,38,0.45)] group-hover:scale-105 transition-transform"
               />
               <span className="absolute -bottom-6 left-1/2 -translate-x-1/2 whitespace-nowrap px-2 py-0.5 rounded bg-black/80 text-[10px] text-amber-300 font-bold opacity-0 group-hover:opacity-100 transition-opacity border border-amber-500/40">
-                GDAI CLUB
+                GDAI
               </span>
             </div>
           </a>

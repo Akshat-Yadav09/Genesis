@@ -183,6 +183,18 @@
 .genesis-contact__social svg { flex: none; width: 24px; height: 24px; }
 .genesis-contact__social:hover { transform: translateY(-2px); color: #ffde32; }
 
+@media (min-width: 1024px) {
+  .genesis-contact__footer {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+
+  .genesis-contact__attribution {
+    justify-content: flex-end;
+    text-align: right;
+  }
+}
+
 @media (max-width: 767px) {
   .genesis-contact {
     min-height: max(100svh, 790px);
