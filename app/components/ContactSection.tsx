@@ -143,8 +143,8 @@ export default function ContactSection() {
         </div>
       </div>
 
-      <footer className="genesis-contact__footer" aria-label="GENESIS social media">
-        <div className="genesis-contact__socials">
+      <footer className="genesis-contact__footer">
+        <nav className="genesis-contact__socials" aria-label="GENESIS social media">
           <a
             className="genesis-contact__social"
             href="https://www.instagram.com/gdxr_ait/"
@@ -164,6 +164,12 @@ export default function ContactSection() {
           >
             <LinkedInIcon />
             <span>LINKEDIN</span>
+          </a>
+        </nav>
+        <div className="genesis-contact__attribution">
+          <p>GENESIS 6 • GDXR Club, Army Institute of Technology, Pune</p>
+          <a className="genesis-contact__back-to-top" href="#hero">
+            Back to top <span aria-hidden="true">↑</span>
           </a>
         </div>
       </footer>

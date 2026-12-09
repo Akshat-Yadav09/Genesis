@@ -79,6 +79,7 @@
 .genesis-contact__phone:active { transform: translateY(1px) scale(.98); }
 .genesis-contact__phone:focus-visible,
 .genesis-contact__map-link:focus-visible,
+.genesis-contact__back-to-top:focus-visible,
 .genesis-contact__social:focus-visible {
   outline: 3px solid #ffde32;
   outline-offset: 4px;
@@ -104,12 +105,12 @@
 }
 .genesis-contact__map { display: block; width: 100%; height: 100%; border: 0; }
 
-.genesis-contact__map-link {
+.genesis-contact__map-link,
+.genesis-contact__back-to-top {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   min-height: 44px;
-  margin-top: 13px;
   padding: 10px 16px;
   border: 1px solid rgba(255, 224, 99, .62);
   border-radius: 10px;
@@ -121,11 +122,16 @@
   text-shadow: 0 1px 2px #020d30;
   transition: background-color 160ms cubic-bezier(0.22, 1, 0.36, 1), transform 160ms cubic-bezier(0.22, 1, 0.36, 1);
 }
-.genesis-contact__map-link:hover { background: #164b99; transform: translateY(-1px); }
+.genesis-contact__map-link { margin-top: 13px; }
+.genesis-contact__map-link:hover,
+.genesis-contact__back-to-top:hover { background: #164b99; transform: translateY(-1px); }
+.genesis-contact__back-to-top { gap: 5px; min-width: 44px; }
 
 .genesis-contact__footer {
   position: relative;
   display: flex;
+  flex-direction: column;
+  gap: 10px;
   justify-content: center;
   align-items: center;
   box-sizing: border-box;
@@ -136,6 +142,15 @@
   border-top: 1px solid rgba(255, 221, 127, .28);
   background: rgba(3, 9, 27, .63);
   backdrop-filter: blur(6px);
+}
+.genesis-contact__attribution {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 20px;
+  text-align: center;
+  font-size: 13px;
 }
 .genesis-contact__socials { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px 36px; }
 .genesis-contact__social {
@@ -177,10 +192,16 @@
   .genesis-contact__social svg { width: 21px; height: 21px; }
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  main:has(#hero:target) { scroll-behavior: smooth; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .genesis-contact__phone,
+  .genesis-contact__back-to-top,
   .genesis-contact__social { transition: none; }
   .genesis-contact__phone:hover,
   .genesis-contact__phone:active,
+  .genesis-contact__back-to-top:hover,
   .genesis-contact__social:hover { transform: none; }
 }
