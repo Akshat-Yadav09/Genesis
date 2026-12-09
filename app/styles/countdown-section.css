@@ -12,16 +12,19 @@
 
 .genesis-power,
 .genesis-power + .about-section .about-content-wrapper {
-  --genesis-power-panel-width: min(76vw, 500px);
-  --genesis-power-boundary-clearance: clamp(224px, 16vw, 246px);
+  --genesis-power-panel-width: min(65vw, 400px, 38svh);
+  --genesis-power-overhang: 0.12;
+  --genesis-power-boundary-clearance: calc(
+    var(--genesis-power-panel-width) * 167 / 189 * var(--genesis-power-overhang) + 16px
+  );
 }
 
 .genesis-power__content {
   position: absolute;
-  top: 0;
+  top: min(0px, 100svh - 100vh);
   left: 50%;
   width: var(--genesis-power-panel-width);
-  transform: translate(-50%, -50%);
+  transform: translate(-50%, calc((var(--genesis-power-overhang) - 1) * 100%));
   text-align: center;
 }
 
@@ -95,7 +98,7 @@
   white-space: nowrap !important;
 }
 
-/* Keep the art on the Hero/About seam; reserve its lower half inside About content. */
+/* Keep the live digits above the seam and clear the artwork's lower edge in About. */
 .genesis-power + .about-section .about-content-wrapper {
   padding-top: calc(
     var(--genesis-power-boundary-clearance) + var(--about-content-top, 0px)
@@ -114,14 +117,6 @@
 }
 
 @media (max-width: 767px) {
-  .genesis-power,
-  .genesis-power + .about-section .about-content-wrapper {
-    --genesis-power-panel-width: min(94vw, 390px);
-    --genesis-power-boundary-clearance: calc(
-      var(--genesis-power-panel-width) * 167 / 378 + 12px
-    );
-  }
-
   .genesis-power__artwork {
     filter: drop-shadow(0 10px 15px rgba(0, 0, 0, 0.48));
   }
