@@ -24,7 +24,7 @@ const stages = [
     backAsset: "/landing-pages/timeline/stages/event-special-2.png",
     staticBack: false,
     side: "right",
-    details: ["Format: Online", "Start date: To be announced", "End date: To be announced"],
+    details: ["Format: Online", "Start date: 2 Feb 2027", "End date: 20 Feb 2027"],
   },
   {
     step: "03",
@@ -34,7 +34,7 @@ const stages = [
     backAsset: "/landing-pages/timeline/stages/event-special-1.png",
     staticBack: false,
     side: "left",
-    details: ["Format: Offline", "Dates: To be announced", "Venue: To be announced"],
+    details: ["Format: Offline", "Dates: 5–6 March 2027", "Venue: Army Institute of Technology, Pune"],
   },
   {
     step: "04",
