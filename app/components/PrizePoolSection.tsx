@@ -1,26 +1,11 @@
 "use client";
 
-import React, { useRef, useEffect, useState, useCallback } from "react";
-import { sounds } from "../lib/sound";
+import React, { useRef, useEffect, useState } from "react";
 
 export default function PrizePoolSection() {
   const sectionRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLDivElement>(null);
-  const lastSoundRef = useRef<number>(0);
   const [scale, setScale] = useState<number>(1);
-
-  // Play hover sound with safety cooldown and hover media-query guard
-  const handleItemHover = useCallback(() => {
-    if (typeof window === "undefined") return;
-    // Don't play hover sound on touch devices
-    if (!window.matchMedia("(hover: hover)").matches) return;
-
-    const now = Date.now();
-    if (now - lastSoundRef.current > 130) {
-      lastSoundRef.current = now;
-      sounds.playHover();
-    }
-  }, []);
 
   // Responsive dynamic scaling for desktop/laptop canvas (1440 x 1024 base)
   useEffect(() => {
@@ -131,7 +116,6 @@ export default function PrizePoolSection() {
 
             {/* Woody Character (Left side, unclipped silhouette, playful hover wobble) */}
             <div
-              onPointerEnter={handleItemHover}
               className="woody-hover absolute left-[15px] -top-[107px] w-[487px] h-[436px] z-12 drop-shadow-[0_10px_24px_rgba(0,0,0,0.85)]"
               title="Woody Colt"
             >
@@ -145,7 +129,6 @@ export default function PrizePoolSection() {
             {/* 3 Main Tournament Badges (Independent Hover Pop-Out & Wobble) */}
             {/* 1st Prize: ₹17,500 */}
             <div
-              onPointerEnter={handleItemHover}
               className="prize-badge-hover absolute left-[540px] top-[36px] w-[246px] h-[316px] z-10 drop-shadow-[0_10px_20px_rgba(0,0,0,0.7)]"
               title="1st Place — ₹17,500"
             >
@@ -158,7 +141,6 @@ export default function PrizePoolSection() {
 
             {/* 2nd Prize: ₹15,000 */}
             <div
-              onPointerEnter={handleItemHover}
               className="prize-badge-hover absolute left-[782px] top-[45px] w-[246px] h-[304px] z-10 drop-shadow-[0_10px_20px_rgba(0,0,0,0.7)]"
               title="2nd Place — ₹15,000"
             >
@@ -171,7 +153,6 @@ export default function PrizePoolSection() {
 
             {/* 3rd Prize: ₹12,500 */}
             <div
-              onPointerEnter={handleItemHover}
               className="prize-badge-hover absolute left-[1023px] top-[40px] w-[247px] h-[306px] z-10 drop-shadow-[0_10px_20px_rgba(0,0,0,0.7)]"
               title="3rd Place — ₹12,500"
             >
@@ -215,7 +196,6 @@ export default function PrizePoolSection() {
             {/* 2 VR Track Badges (Independent Hover Pop-Out & Wobble) */}
             {/* 1st Prize VR: ₹10,000 */}
             <div
-              onPointerEnter={handleItemHover}
               className="prize-badge-hover absolute left-[95px] top-[34px] w-[276px] h-[352px] z-10 drop-shadow-[0_10px_20px_rgba(0,0,0,0.7)]"
               title="VR 1st Place — ₹10,000"
             >
@@ -228,7 +208,6 @@ export default function PrizePoolSection() {
 
             {/* 2nd Prize VR: ₹5,000 */}
             <div
-              onPointerEnter={handleItemHover}
               className="prize-badge-hover absolute left-[417px] top-[38px] w-[276px] h-[340px] z-10 drop-shadow-[0_10px_20px_rgba(0,0,0,0.7)]"
               title="VR 2nd Place — ₹5,000"
             >
@@ -241,7 +220,6 @@ export default function PrizePoolSection() {
 
             {/* Buzz Lightyear Character (Right side, unclipped silhouette, subtle hover wobble) */}
             <div
-              onPointerEnter={handleItemHover}
               className="buzz-hover absolute right-[15px] -top-[115px] w-[624px] h-[535px] z-12 drop-shadow-[0_10px_24px_rgba(0,0,0,0.85)]"
               title="Buzz Lightyear"
             >

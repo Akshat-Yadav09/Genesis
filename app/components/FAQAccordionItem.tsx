@@ -1,6 +1,5 @@
 import { memo } from "react";
 import type { FAQItem } from "../data/faqData";
-import { sounds } from "../lib/sound";
 import "../styles/faq-accordion.css";
 
 interface FAQAccordionItemProps {
@@ -15,14 +14,7 @@ export default memo(function FAQAccordionItem({
   onToggle,
 }: FAQAccordionItemProps) {
   function handleClick() {
-    sounds.playClick();
     onToggle(item.id);
-  }
-
-  function handleHover() {
-    if (window.matchMedia("(hover: hover)").matches) {
-      sounds.playHover();
-    }
   }
 
   return (
@@ -39,7 +31,6 @@ export default memo(function FAQAccordionItem({
         aria-expanded={isOpen}
         aria-controls={`faq-answer-${item.id}`}
         onClick={handleClick}
-        onMouseEnter={handleHover}
         className="faq-question-btn group flex min-h-[50px] w-full cursor-pointer select-none items-center justify-between gap-4 text-left sm:min-h-[56px] md:min-h-[62px] lg:min-h-[66px]"
       >
         <span className="faq-question-label min-w-0 flex-1">{item.question}</span>

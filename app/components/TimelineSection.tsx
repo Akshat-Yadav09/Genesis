@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, type RefObject } from "react";
 import Image from "next/image";
-import { sounds } from "../lib/sound";
 import { createTimelineParticles } from "../lib/timelineParticles";
 
 const stages = [
@@ -24,7 +23,7 @@ const stages = [
     backAsset: "/landing-pages/timeline/stages/event-special-2.png",
     staticBack: false,
     side: "right",
-    details: ["Format: Online", "Start date: To be announced", "End date: To be announced"],
+    details: ["Format: Online", "Start date: 2 Feb 2027", "End date: 20 Feb 2027"],
   },
   {
     step: "03",
@@ -34,7 +33,7 @@ const stages = [
     backAsset: "/landing-pages/timeline/stages/event-special-1.png",
     staticBack: false,
     side: "left",
-    details: ["Format: Offline", "Dates: To be announced", "Venue: To be announced"],
+    details: ["Format: Offline", "Dates: 5–6 March 2027", "Venue: Army Institute of Technology, Pune"],
   },
   {
     step: "04",
@@ -183,37 +182,47 @@ export default function TimelineSection({ scrollContainerRef }: TimelineSectionP
   }, [scrollContainerRef]);
 
   const handleCardClick = (e: React.MouseEvent<HTMLDivElement>) => {
-    sounds.playClick();
     e.currentTarget.classList.toggle("is-user-flipped");
   };
 
   const handleCardKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
     if (e.key === "Enter" || e.key === " ") {
       e.preventDefault();
-      sounds.playClick();
       e.currentTarget.classList.toggle("is-user-flipped");
     }
   };
 
   return (
     <section ref={sectionRef} id="timeline" className="genesis-timeline relative w-full overflow-x-clip overflow-y-visible bg-[#030015] text-white" aria-labelledby="timeline-heading">
-      <div className="absolute inset-0 pointer-events-none">
-        <picture className="absolute inset-0 block">
-          <source
-            media="(max-width: 767px)"
-            srcSet="/landing-pages/optimized/cosmic-background-mobile.260bef6c0221.webp"
-            type="image/webp"
-          />
+      <div className="absolute inset-0 overflow-clip rounded-[inherit] pointer-events-none">
+        <div className="hidden lg:block sticky top-0 h-screen w-full overflow-hidden">
           <img
             loading="lazy"
             decoding="async"
-            src="/landing-pages/optimized/cosmic-background-desktop.a0d74fae8704.webp"
+            src="/landing-pages/optimized/timeline-arena-4k-desktop.06b340f33713.webp"
             alt=""
             aria-hidden="true"
-            className="h-full w-full object-cover opacity-75"
+            className="absolute inset-0 h-full w-full object-cover object-center"
           />
-        </picture>
-        <div className="absolute inset-0 bg-[#030015]/35" />
+          <div
+            className="absolute inset-0 bg-gradient-to-b from-[#030015]/15 via-[#030015]/20 to-[#030015]/50"
+            aria-hidden="true"
+          />
+        </div>
+        <div className="lg:hidden relative h-full w-full overflow-hidden">
+          <img
+            loading="lazy"
+            decoding="async"
+            src="/landing-pages/optimized/timeline-arena-mobile-lossless.3ca1bf4898fc.webp"
+            alt=""
+            aria-hidden="true"
+            className="absolute inset-0 h-full w-full object-cover object-top"
+          />
+          <div
+            className="absolute inset-0 bg-gradient-to-b from-[#030015]/15 via-[#030015]/20 to-[#030015]/55"
+            aria-hidden="true"
+          />
+        </div>
       </div>
 
       <header className="relative z-10 flex justify-center px-4">

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="600 257 267 82" width="267" height="82">
+  <defs>
+    <filter id="button-shadow" x="602.5" y="269.901" width="258" height="72.5" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feFlood flood-opacity="0" result="BackgroundImageFix"/>
+      <feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+      <feOffset dx="-1" dy="8"/>
+      <feGaussianBlur stdDeviation="3.75"/>
+      <feComposite in2="hardAlpha" operator="out"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.59 0"/>
+      <feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_360_1131"/>
+      <feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_360_1131" result="shape"/>
+    </filter>
+  </defs>
+  <g filter="url(#button-shadow)">
+    <path d="M617 269.901C613.686 269.901 611 272.588 611 275.901V321.325H854V275.901C854 272.588 851.314 269.901 848 269.901H617Z" fill="#FFDE32"/>
+    <path d="M611 321.325C611 324.405 613.496 326.901 616.576 326.901H848.424C851.504 326.901 854 324.405 854 321.325H611Z" fill="#FFA800"/>
+  </g>
+</svg>

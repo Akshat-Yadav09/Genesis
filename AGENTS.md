@@ -23,7 +23,13 @@ Subagents inherit the parent session's sandbox. Run exploration, browser QA, and
 
 Project documentation lives in `docs/project/`; reference and design exports live in `design/reference-assets/`. Read the relevant project guides there before implementation.
 
-Preserve Genesis branding, assets, and approved event facts. Keep changes scoped, avoid unnecessary dependencies, and keep secrets out of files and reports. Push, merge, and deploy only with explicit approval.
+Preserve Genesis branding, assets, and approved event facts (`GENESIS 6 / 2027` — AIT Pune's 24-hour student Game Jam / Hackathon by the GDXR / AR-VR Club, `5 MARCH – 6 MARCH, 2027`). Keep changes scoped, avoid unnecessary dependencies, and keep secrets out of files and reports. Push, merge, and deploy only with explicit approval.
+
+## Non-regression & verification rules
+
+- **Do not break working sections:** Unless a task explicitly owns them, do not modify `app/hooks/useSectionTransitions.ts`, `app/styles/section-transitions.css`, `app/components/MemoriesSection.tsx` (Three.js / GSAP Observer), `app/components/PrizePoolSection.tsx` canvas scaling, ADR-012 `CountdownSection`/`AboutSection` seam spacing, or the `#timeline` responsive 4K desktop (`timeline-arena-4k-desktop.06b340f33713.webp`) and mobile lossless (`timeline-arena-mobile-lossless.3ca1bf4898fc.webp`) backgrounds.
+- **Step-by-step isolation:** Implement one task at a time on a feature branch, inspect `git diff` and `git diff --check`, and run verification checks before moving to the next task.
+- **Safe validation when `next dev` is running:** Run `npx eslint <changed-files>`, `npx next typegen`, `npx tsc --noEmit`, and headless browser checks against the running server (`390×844` mobile and `1440×900` desktop, checking `0` console/network errors and `0px` horizontal overflow). Run `npm run build` when `next dev` is stopped or in an isolated copy so `.next/` is not corrupted for an active dev session.
 
 ## Frontend design skill selection
 

@@ -2,7 +2,6 @@
 
 import React, { useState, useEffect, useRef } from "react";
 import Image from "next/image";
-import { sounds } from "./lib/sound";
 import CountdownSection from "./components/CountdownSection";
 import AboutSection from "./components/AboutSection";
 import TimelineSection from "./components/TimelineSection";
@@ -224,7 +223,6 @@ export default function Home() {
 
   const handleLogoMouseEnter = () => {
     setIsLogoHovered(true);
-    sounds.playHover();
   };
 
   const handleLogoMouseLeave = () => {
@@ -239,7 +237,6 @@ export default function Home() {
     const destination = document.getElementById(sectionId);
     if (!scroller || !destination || !scroller.contains(destination)) return;
 
-    sounds.playClick();
     destination.scrollIntoView({
       behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
       block: "start",
@@ -252,25 +249,17 @@ export default function Home() {
     setIsMobileMenuOpen(false);
   };
 
-  const handleRegisterClick = () => {
-    sounds.playRegister();
-    document.getElementById("about")?.scrollIntoView({ behavior: "smooth" });
-  };
-
   const handleColtClick = () => {
-    sounds.playLaser();
     setColtRecoil(true);
     setTimeout(() => setColtRecoil(false), 260);
   };
 
   const handleLeonClick = () => {
-    sounds.playShuriken();
     setLeonActive(true);
     setTimeout(() => setLeonActive(false), 380);
   };
 
   const handleTelescopeClick = () => {
-    sounds.playClick();
     setTelescopeGlint(true);
     setTimeout(() => setTelescopeGlint(false), 320);
   };
@@ -578,7 +567,7 @@ export default function Home() {
 
         {/* ── TOP NAVIGATION BAR ─────────────────────────────── */}
         <header className="hero-header absolute top-0 left-0 right-0 z-30 flex items-start justify-between px-6 pt-2 pointer-events-none">
-          {/* Right-side GDAI Club Banner (External link to IndieConnect in new tab) */}
+          {/* Right-side GDAI banner (external link to IndieConnect in new tab) */}
           <a
             href="https://gdai.in/"
             target="_blank"
@@ -587,18 +576,18 @@ export default function Home() {
             style={{
               right: "var(--gdai-right-offset, 20px)",
             }}
-            aria-label="Visit IndieConnect (GDAI Club) - Opens in new tab"
+            aria-label="Visit GDAI (IndieConnect) - Opens in new tab"
           >
             <div className="hero-gdai-sway relative" style={{ animation: "banner-sway 4s ease-in-out infinite" }}>
               <Image
                 src="/landing-pages/home/ui/group-1000012449.webp"
-                alt="GDAI Club Emblem"
+                alt="GDAI emblem"
                 width={70}
                 height={123}
                 className="drop-shadow-[0_4px_10px_rgba(220,38,38,0.45)] group-hover:scale-105 transition-transform"
               />
               <span className="absolute -bottom-6 left-1/2 -translate-x-1/2 whitespace-nowrap px-2 py-0.5 rounded bg-black/80 text-[10px] text-amber-300 font-bold opacity-0 group-hover:opacity-100 transition-opacity border border-amber-500/40">
-                GDAI CLUB
+                GDAI
               </span>
             </div>
           </a>
@@ -832,7 +821,6 @@ export default function Home() {
             href="https://unstop.com/o/ndMTuP5?lb=Op1g5Qp5&utm_medium=Share&utm_source=online_coding_challenge&utm_campaign=Arvrnahq61376"
             target="_blank"
             rel="noopener noreferrer"
-            onClick={() => sounds.playRegister()}
             className="cursor-pointer relative transition-all duration-200 hover:scale-108 active:scale-95 group focus:outline-none"
             aria-label="Register for Genesis Tournament"
           >
@@ -1008,7 +996,6 @@ export default function Home() {
         <button
           type="button"
           onClick={() => {
-            sounds.playClick();
             document.getElementById("hero")?.scrollIntoView({ behavior: "smooth" });
           }}
           className={`w-3.5 h-3.5 rounded-full transition-all duration-300 border-2 cursor-pointer ${
@@ -1022,7 +1009,6 @@ export default function Home() {
         <button
           type="button"
           onClick={() => {
-            sounds.playClick();
             document.getElementById("about")?.scrollIntoView({ behavior: "smooth" });
           }}
           className={`w-3.5 h-3.5 rounded-full transition-all duration-300 border-2 cursor-pointer ${
@@ -1036,7 +1022,6 @@ export default function Home() {
         <button
           type="button"
           onClick={() => {
-            sounds.playClick();
             document.getElementById("timeline")?.scrollIntoView({ behavior: "smooth" });
           }}
           className={`w-3.5 h-3.5 rounded-full transition-all duration-300 border-2 cursor-pointer ${
@@ -1050,7 +1035,6 @@ export default function Home() {
         <button
           type="button"
           onClick={() => {
-            sounds.playClick();
             document.getElementById("prizepool")?.scrollIntoView({ behavior: "smooth" });
           }}
           className={`w-3.5 h-3.5 rounded-full transition-all duration-300 border-2 cursor-pointer ${
@@ -1064,7 +1048,6 @@ export default function Home() {
         <button
           type="button"
           onClick={() => {
-            sounds.playClick();
             document.getElementById("sponsors")?.scrollIntoView({ behavior: "smooth" });
           }}
           className={`w-3.5 h-3.5 rounded-full transition-all duration-300 border-2 cursor-pointer ${
@@ -1078,7 +1061,6 @@ export default function Home() {
         <button
           type="button"
           onClick={() => {
-            sounds.playClick();
             document.getElementById("faq")?.scrollIntoView({ behavior: "smooth" });
           }}
           className={`w-3.5 h-3.5 rounded-full transition-all duration-300 border-2 cursor-pointer ${

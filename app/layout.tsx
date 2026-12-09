@@ -32,16 +32,18 @@ const fredoka = Fredoka({
 
 import ClientCleanup from "./components/ClientCleanup";
 
+const title = "GENESIS 6 (2027) | Game Jam & Hackathon at AIT Pune";
+const description =
+  "Join the GDXR / AR-VR Club on 5–6 March 2027 for GENESIS 6, a 24-hour student game jam and hackathon at the Army Institute of Technology, Pune.";
+const images = [{ url: "/assets/landing-master.webp", alt: "GENESIS 6 event artwork" }];
+
 export const metadata: Metadata = {
-  title: "GENESIS — Brawl Stars Club Tournament | GDAI",
-  description:
-    "The official Genesis Brawl Stars Tournament hosted by GDAI Club. Compete in 3v3 showdowns, win legendary prizes, and claim the Genesis Cup!",
-  keywords: ["Genesis", "GDAI", "Brawl Stars", "Tournament", "Esports", "Gaming Club"],
-  other: {
-    "Cache-Control": "no-cache, no-store, must-revalidate",
-    Pragma: "no-cache",
-    Expires: "0",
-  },
+  metadataBase: process.env.SITE_URL ? new URL(process.env.SITE_URL) : undefined,
+  title,
+  description,
+  keywords: ["GENESIS 6", "GENESIS 2027", "AIT Pune", "student game jam", "24-hour hackathon", "GDXR Club", "AR-VR Club"],
+  openGraph: { type: "website", title, description, images },
+  twitter: { card: "summary_large_image", title, description, images },
 };
 
 export default function RootLayout({

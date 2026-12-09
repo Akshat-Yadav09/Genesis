@@ -7,14 +7,13 @@ const AIT_MAP_EMBED =
 const AIT_MAP_LINK =
   "https://www.google.com/maps/search/?api=1&query=Army%20Institute%20of%20Technology%2C%20Dighi%20Hills%2C%20Alandi%20Road%2C%20Pune%20411015";
 
-/** The original export's typography and yellow contact buttons are separate, clickable SVG assets. */
+/** The original export's typography and yellow contact button background are separate SVG assets. */
 const CONTACTS = [
   {
     name: "Apoorva",
     phone: "+91 88510 65577",
     href: "tel:+918851065577",
     nameAsset: `${ASSETS}/ui/contact-name-apoorva.svg`,
-    phoneAsset: `${ASSETS}/ui/contact-phone-apoorva.svg`,
     nameWidth: 210,
     nameHeight: 56,
   },
@@ -23,7 +22,6 @@ const CONTACTS = [
     phone: "+91 92533 56424",
     href: "tel:+919253356424",
     nameAsset: `${ASSETS}/ui/contact-name-anjali.svg`,
-    phoneAsset: `${ASSETS}/ui/contact-phone-anjali.svg`,
     nameWidth: 161,
     nameHeight: 55,
   },
@@ -96,7 +94,7 @@ export default function ContactSection() {
                 aria-label={`Call ${person.name}: ${person.phone}`}
               >
                 <Image
-                  src={person.phoneAsset}
+                  src={`${ASSETS}/ui/contact-phone-button.svg`}
                   alt=""
                   aria-hidden="true"
                   width={267}
@@ -105,6 +103,7 @@ export default function ContactSection() {
                   decoding="async"
                   className="genesis-contact__sprite"
                 />
+                <span className="genesis-contact__phone-label">{person.phone}</span>
               </a>
             </div>
           ))}
@@ -143,8 +142,8 @@ export default function ContactSection() {
         </div>
       </div>
 
-      <footer className="genesis-contact__footer" aria-label="GENESIS social media">
-        <div className="genesis-contact__socials">
+      <footer className="genesis-contact__footer">
+        <nav className="genesis-contact__socials" aria-label="GENESIS social media">
           <a
             className="genesis-contact__social"
             href="https://www.instagram.com/gdxr_ait/"
@@ -164,6 +163,12 @@ export default function ContactSection() {
           >
             <LinkedInIcon />
             <span>LINKEDIN</span>
+          </a>
+        </nav>
+        <div className="genesis-contact__attribution">
+          <p>Website by A.R.A.</p>
+          <a className="genesis-contact__back-to-top" href="#hero">
+            Back to top <span aria-hidden="true">↑</span>
           </a>
         </div>
       </footer>
