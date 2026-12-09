@@ -9,6 +9,8 @@ interface LoadingScreenProps {
   minDisplayTimeMs?: number;
 }
 
+const INTRO_SEEN_KEY = "genesis-6:intro-seen";
+
 export default function LoadingScreen({
   onComplete,
   minDisplayTimeMs = 900,
@@ -23,9 +25,18 @@ export default function LoadingScreen({
     hasTriggeredExit.current = true;
     setProgress(100);
 
-    if (immediate) {
+    const complete = () => {
+      try {
+        window.sessionStorage.setItem(INTRO_SEEN_KEY, "1");
+      } catch {
+        // The intro still works when storage is blocked.
+      }
       setIsDone(true);
       onComplete?.();
+    };
+
+    if (immediate) {
+      complete();
       return;
     }
 
@@ -33,21 +44,21 @@ export default function LoadingScreen({
     setTimeout(() => {
       setIsExiting(true);
       // Keep this in sync with the 500ms exit transition below.
-      setTimeout(() => {
-        setIsDone(true);
-        onComplete?.();
-      }, 500);
+      setTimeout(complete, 500);
     }, 120);
   }, [onComplete]);
 
   // Smooth simulated progress animation
   useEffect(() => {
-    // Check if user prefers reduced motion
-    const prefersReducedMotion =
-      typeof window !== "undefined" &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let hasSeenIntro = false;
+    try {
+      hasSeenIntro = window.sessionStorage.getItem(INTRO_SEEN_KEY) === "1";
+    } catch {
+      // Use the first-visit behavior when storage is blocked.
+    }
 
-    if (prefersReducedMotion) {
+    if (prefersReducedMotion || hasSeenIntro) {
       const timeoutId = window.setTimeout(() => finishLoading(true), 0);
       return () => window.clearTimeout(timeoutId);
     }
