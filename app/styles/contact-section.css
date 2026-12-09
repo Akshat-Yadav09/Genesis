@@ -68,12 +68,24 @@
 .genesis-contact__person:nth-child(2) .genesis-contact__person-name { width: clamp(112px, 21vw, 161px); }
 
 .genesis-contact__phone {
+  position: relative;
   display: block;
   width: clamp(210px, 27vw, 267px);
   border-radius: 12px;
   text-decoration: none;
   cursor: pointer;
   transition: transform 180ms ease, filter 180ms ease;
+}
+.genesis-contact__phone-label {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #211205;
+  font-family: var(--font-lilita), sans-serif;
+  font-size: clamp(18px, 3.7vw, 26px);
+  line-height: 1;
+  white-space: nowrap;
 }
 .genesis-contact__phone:hover { transform: translateY(-2px) scale(1.035); filter: drop-shadow(0 4px 10px rgba(255, 188, 22, .3)); }
 .genesis-contact__phone:active { transform: translateY(1px) scale(.98); }
